@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#eae4d7"/>
+  <rect x="24" y="24" width="752" height="452" fill="#fcfbf8" stroke="#9c9482" stroke-width="2"/>
+
+  <!-- Monitor de Transmissão Estúdio Dedicado -->
+  <rect x="130" y="64" width="540" height="296" rx="6" fill="#171a18" stroke="#171a18" stroke-width="3"/>
+  <rect x="146" y="80" width="508" height="264" fill="#f5f2eb"/>
+
+  <!-- Barra "AO VIVO" no topo da tela -->
+  <rect x="146" y="80" width="508" height="34" fill="#0e3b2c"/>
+  <circle cx="168" cy="97" r="6" fill="#b33620"/>
+  <text x="182" y="101" fill="#fcfbf8" font-family="monospace" font-size="11" font-weight="bold">TRANSMISSÃO AO VIVO · ESTÚDIO DEDICADO (FULL HD)</text>
+
+  <!-- Divisão Picture-in-Picture: Slides + Palestrante + Chat -->
+  <rect x="164" y="130" width="312" height="196" fill="#fcfbf8" stroke="#d2cbb9" stroke-width="1.5"/>
+  <text x="182" y="158" fill="#0e3b2c" font-family="monospace" font-size="12" font-weight="bold">QUADRO DIGITAL COMPARTILHADO</text>
+  <rect x="182" y="176" width="160" height="20" fill="#0e3b2c"/>
+  <rect x="182" y="204" width="112" height="20" fill="#9c9482"/>
+  <rect x="182" y="232" width="76" height="20" fill="#b33620"/>
+  <text x="182" y="286" fill="#4e5450" font-family="monospace" font-size="11">Teams · Meet · Zoom · YouTube</text>
+
+  <!-- Coluna de perguntas do chat ao vivo -->
+  <rect x="492" y="130" width="144" height="196" fill="#eae4d7" stroke="#9c9482"/>
+  <text x="506" y="154" fill="#171a18" font-family="monospace" font-size="10" font-weight="bold">CHAT &amp; PERGUNTAS</text>
+  <rect x="506" y="168" width="116" height="36" fill="#fcfbf8" stroke="#d2cbb9"/>
+  <rect x="506" y="214" width="116" height="36" fill="#fcfbf8" stroke="#d2cbb9"/>
+  <rect x="506" y="260" width="116" height="44" fill="#f9ebe8" stroke="#b33620"/>
+
+  <!-- Pedestal do monitor e Microfone Condensador de Estúdio -->
+  <rect x="360" y="360" width="80" height="44" fill="#4e5450"/>
+  <rect x="300" y="404" width="200" height="14" fill="#171a18"/>
+
+  <!-- Microfone de braço articulado -->
+  <g transform="translate(610, 270)">
+    <rect x="0" y="0" width="34" height="72" rx="16" fill="#0e3b2c" stroke="#171a18" stroke-width="2"/>
+    <line x1="0" y1="36" x2="34" y2="36" stroke="#d4af37" stroke-width="2"/>
+    <path d="M 17 72 L 17 148 L -30 148" fill="none" stroke="#171a18" stroke-width="5"/>
+  </g>
+</svg>

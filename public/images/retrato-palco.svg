@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760">
+  <rect width="600" height="760" fill="#0e3b2c"/>
+  <rect x="24" y="24" width="552" height="712" fill="#fcfbf8" stroke="#d2cbb9" stroke-width="2"/>
+
+  <!-- Moldura interna editorial -->
+  <rect x="44" y="44" width="512" height="440" fill="#08261c"/>
+
+  <!-- Feixe de luz de auditório e silhueta editorial do palestrante -->
+  <polygon points="300,44 120,484 480,484" fill="#f5f2eb" opacity="0.14"/>
+
+  <!-- Monograma Japonês de fundo -->
+  <circle cx="300" cy="210" r="96" fill="none" stroke="#285e4b" stroke-width="2"/>
+  <text x="300" y="228" text-anchor="middle" fill="#1b5240" font-family="serif" font-size="72" font-weight="bold">藍原</text>
+
+  <!-- Silhueta do palestrante no palco -->
+  <g transform="translate(230, 224)">
+    <circle cx="70" cy="42" r="32" fill="#eae4d7"/>
+    <path d="M 12 146 C 12 94, 128 94, 128 146 L 142 260 L -2 260 Z" fill="#171a18" stroke="#d2cbb9" stroke-width="2"/>
+    <!-- Lapela e gravata -->
+    <polygon points="70,98 62,156 70,172 78,156" fill="#b33620"/>
+  </g>
+
+  <!-- Ficha biográfica inferior -->
+  <g transform="translate(44, 510)">
+    <text x="0" y="26" fill="#0e3b2c" font-family="monospace" font-size="12" font-weight="bold">EDUCADOR FINANCEIRO &amp; PALESTRANTE</text>
+    <text x="0" y="64" fill="#171a18" font-family="serif" font-size="32" font-weight="bold">Daniel Takeo Aihara</text>
+    <line x1="0" y1="84" x2="512" y2="84" stroke="#d2cbb9" stroke-width="1.5"/>
+
+    <text x="0" y="114" fill="#4e5450" font-family="monospace" font-size="12">• Método Kakeibo aplicado à realidade salarial brasileira</text>
+    <text x="0" y="140" fill="#4e5450" font-family="monospace" font-size="12">• Palestras isentas, sem venda de produtos financeiros</text>
+    <text x="0" y="166" fill="#4e5450" font-family="monospace" font-size="12">• Uberlândia, MG — Atendimento presencial e online</text>
+
+    <!-- Carimbo Hanko no canto -->
+    <g transform="translate(432, 102) rotate(-8)">
+      <rect x="0" y="0" width="72" height="72" fill="#f9ebe8" stroke="#b33620" stroke-width="2.5"/>
+      <text x="36" y="34" text-anchor="middle" fill="#b33620" font-family="serif" font-size="22" font-weight="bold">藍原</text>
+      <text x="36" y="56" text-anchor="middle" fill="#b33620" font-family="monospace" font-size="10" font-weight="bold">AIHARA</text>
+    </g>
+  </g>
+</svg>

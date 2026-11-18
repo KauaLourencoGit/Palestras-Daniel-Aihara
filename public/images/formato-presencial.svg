@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#08261c"/>
+  <rect x="24" y="24" width="752" height="452" fill="#0e3b2c" stroke="#285e4b" stroke-width="2"/>
+
+  <!-- Palco e Quadro de Auditório -->
+  <rect x="140" y="56" width="520" height="220" rx="3" fill="#fcfbf8" stroke="#d2cbb9" stroke-width="3"/>
+  <rect x="164" y="76" width="160" height="22" fill="#b33620"/>
+  <text x="176" y="91" fill="#fcfbf8" font-family="monospace" font-size="11" font-weight="bold">MODALIDADE PRESENCIAL</text>
+  <text x="515" y="91" fill="#4e5450" font-family="monospace" font-size="11">SIPAT · CONVENÇÕES</text>
+  <line x1="164" y1="108" x2="636" y2="108" stroke="#d2cbb9"/>
+
+  <!-- Diagrama no telão do auditório -->
+  <rect x="164" y="124" width="136" height="126" fill="#f5f2eb" stroke="#9c9482"/>
+  <text x="180" y="152" fill="#0e3b2c" font-family="monospace" font-size="12" font-weight="bold">DINÂMICA AO VIVO</text>
+  <text x="180" y="176" fill="#4e5450" font-family="sans-serif" font-size="11">Folha de exercício</text>
+  <text x="180" y="196" fill="#4e5450" font-family="sans-serif" font-size="11">individual impressa</text>
+  <text x="180" y="216" fill="#4e5450" font-family="sans-serif" font-size="11">para cada participante</text>
+
+  <rect x="320" y="124" width="316" height="126" fill="#eae4d7" stroke="#171a18"/>
+  <rect x="344" y="186" width="44" height="48" fill="#0e3b2c"/>
+  <rect x="408" y="164" width="44" height="70" fill="#0e3b2c"/>
+  <rect x="472" y="142" width="44" height="92" fill="#b33620"/>
+  <text x="536" y="176" fill="#171a18" font-family="monospace" font-size="11" font-weight="bold">Q&amp;A ABERTO</text>
+  <text x="536" y="196" fill="#4e5450" font-family="monospace" font-size="10">Microfone na</text>
+  <text x="536" y="212" fill="#4e5450" font-family="monospace" font-size="10">plateia</text>
+
+  <!-- Fileiras de cadeiras de auditório -->
+  <g transform="translate(80, 326)" fill="#051610" stroke="#285e4b" stroke-width="1.2">
+    <rect x="0" y="0" width="96" height="54" rx="4"/>
+    <rect x="112" y="0" width="96" height="54" rx="4"/>
+    <rect x="224" y="0" width="96" height="54" rx="4"/>
+    <rect x="336" y="0" width="96" height="54" rx="4"/>
+    <rect x="448" y="0" width="96" height="54" rx="4"/>
+    <rect x="560" y="0" width="80" height="54" rx="4"/>
+
+    <rect x="-20" y="72" width="112" height="64" rx="4"/>
+    <rect x="108" y="72" width="112" height="64" rx="4"/>
+    <rect x="236" y="72" width="112" height="64" rx="4"/>
+    <rect x="364" y="72" width="112" height="64" rx="4"/>
+    <rect x="492" y="72" width="112" height="64" rx="4"/>
+  </g>
+</svg>

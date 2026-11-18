@@ -1,163 +1,101 @@
-# Site e Gestão de Palestras — Daniel Takeo Aihara
+# Plataforma Institucional & Gestão de Palestras — Daniel Takeo Aihara
 
-> **Projeto Acadêmico de Extensão — UNITRI 2026-2**  
-> **Cursos:** Ciência da Computação / Análise e Desenvolvimento de Sistemas  
-> **Cliente:** Daniel Takeo Aihara (Educação Financeira)  
+> **Projeto de Extensão & Engenharia de Software — UNITRI**  
+> **Cliente:** Daniel Takeo Aihara (Educação Financeira & Palestras)  
 > **Equipe de Produto:** Grupo 4 (Arthur Rodrigues Monteiro, Dyego Adriano Moura Alcântara, Guilherme Aoyagui Ide, Guilherme Ferreira de Freitas, Maria Fernanda Micheline Pereira e Platão Leonel de Souza Júnior)  
 > **Orientação e Revisão:** Prof. Milton Miranda Neto  
 
 ---
 
-## 📌 Visão Geral do Projeto
+## 📌 Visão Geral do Sistema
 
-O **Site e Gestão de Palestras** é uma solução web desenvolvida para profissionalizar e automatizar o funil de atendimento e contratação de palestras de educação financeira para empresas, escolas, universidades e instituições.
+Esta aplicação web unifica a presença institucional de **Daniel Takeo Aihara** e o **Módulo de Gestão de Solicitações, Propostas com Pré-Reserva e Agenda Sem Conflito**, desenvolvida em **Next.js 15 (App Router + TypeScript)** para deploy na **Vercel** e persistência relacional no **Supabase (PostgreSQL)**.
 
-Diferente de um site institucional convencional, a plataforma integra:
-1. **Módulo Público:** Apresentação institucional de autoridade, catálogo de temas com ementas, leitura de artigos educativos em Markdown e formulário inteligente de solicitação com geração de protocolo único (`PAL-XXXX`).
-2. **Painel de Gestão do Daniel:** Dashboard com funil de status (`NOVA` ➔ `EM_ANALISE` ➔ `PROPOSTA_ENVIADA` ➔ `CONFIRMADA` ➔ `REALIZADA`, com opções de `RECUSADA` e `CANCELADA`), controle de concorrência com lock otimista e linha do tempo de auditoria imutável.
-3. **Arquitetura Custo Zero:** Desenvolvida em **Python + FastAPI + SQLAlchemy + React + Tailwind CSS**, operando localmente com SQLite e 100% preparada para migração transparente para **PostgreSQL (Supabase)** e deploy em plataformas gratuitas (**Railway / Render / Vercel**).
+### Principais Módulos
+1. **Presença Executiva e Catálogo Público (`RF-01` a `RF-08`):**
+   - Apresentação institucional com fotografias reais de palco e metodologia de balanço consciente (*Kakeibo* + indicadores brasileiros).
+   - Catálogo de ementas ativas (`RF-03`, `RF-04`) com carga horária, público indicado, **exportação de Mídia Kit / Ementa em PDF de 1 página (`@media print`)** e vínculo direto com a ficha de solicitação.
+   - Caderno de artigos educativos em Markdown (`RF-05`, `RN-19`).
+   - Ficha estruturada de solicitação (`RF-09` a `RF-11`) com validação no cliente e no servidor, anti-spam (*honeypot* + *rate limit* por IP + suporte a *Cloudflare Turnstile*), detecção de duplicidade em 24h e emissão do **Canhoto Oficial de Protocolo (`PAL-XXXX`)** imprimível em PDF.
 
----
-
-## 🚀 Status da Entrega — Sprint 1 (MVP Core)
-
-| Card | História / Requisito | Descrição | Status |
-| :--- | :--- | :--- | :---: |
-| **[INFRA-01]** | `RNF-04`, `RNF-05` | Setup da arquitetura modular, banco de dados, migrações/seed e autenticação com hash `bcrypt` | ✅ Concluído |
-| **[US01]** | `RF-01` | Página inicial com apresentação do Daniel, números de impacto e chamadas para ação (CTA) | ✅ Concluído |
-| **[US02]** | `RF-05`, `RN-19` | Área de conteúdos e artigos de educação financeira renderizados a partir de arquivos Markdown | ✅ Concluído |
-| **[US03]** | `RF-03`, `RF-04` | Catálogo de palestras com cards, ementas completas e botão de solicitação com pré-seleção | ✅ Concluído |
-| **[US04 / UC04]** | `RF-09`, `RF-10`, `RF-11`, `RNF-07` | Formulário de solicitação com validação estrita, anti-spam (honeypot + rate limit), duplicidade 24h e protocolo único | ✅ Concluído |
-| **[US06 / UC06]** | `RF-15`, `RF-16`, `RF-17`, `RNF-02` | Painel administrativo com contadores por status, filtros, busca e máquina de estados estrita | ✅ Concluído |
-| **[US09 / UC08]** | `RF-19`, `RN-12`, `RNF-06` | Histórico e auditoria imutável registrando cada transição com autor, datas e motivos | ✅ Concluído |
-| **[QA]** | `RNF-03`, `RNF-08` | Responsividade (360px, 768px, 1366px), testes automatizados (`pytest`) e documentação | ✅ Concluído |
+2. **Mesa Operacional Restrita (`RF-14` a `RF-32`):**
+   - **Funil de Solicitações (`RF-15` a `RF-19`):** Contadores por etapa, busca textual, controle de concorrência otimista por versão (`RN-13`) e máquina de estados canônica em tabela única (`NOVA` ➔ `EM_ANALISE` ➔ `PROPOSTA_ENVIADA` ➔ `CONFIRMADA` ➔ `REALIZADA`, além de `RECUSADA` e `CANCELADA` com justificativa obrigatória `RN-09`).
+   - **Proposta Comercial & Pré-Reserva Automática (`RF-18`, `RN-05`, `RN-07`):** Ao registrar proposta, o sistema pré-reserva a data por 7 dias e devolve propostas vencidas para `EM_ANALISE`.
+   - **Agenda Mensal Sem Conflito (`RF-22` a `RF-25`, `RN-04`, `RN-06`, `RN-08`, `D-04`):** Trava transacional por dia (`SELECT ... FOR UPDATE`) e restrição única `UNIQUE (data, slot)`, impedindo confirmações simultâneas conflitantes e permitindo bloqueios de dias inteiros.
+   - **Razão de Auditoria Imutável (`RN-12`, `RNF-02`):** Linha do tempo cronológica preservando autor (`SOLICITANTE`, `DANIEL`, `SISTEMA`), datas, transições e motivos, protegida por trigger de imutabilidade no banco.
+   - **Catálogo, Editor Markdown & LGPD (`RF-27` a `RF-30`):** Ativação/desativação de temas, publicação de artigos/rascunhos, configuração de limites diários e anonimização LGPD por e-mail e por rotina de 24 meses (`RN-17`).
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🔒 Arquitetura de Segurança em Produção (Vercel + Supabase)
 
-- **Back-end:** Python 3.14+, FastAPI, SQLAlchemy 2.0, Pydantic 2, Uvicorn, Passlib / Bcrypt, Python-Jose / HMAC.
-- **Front-end:** React 19, Vite, Tailwind CSS, Lucide React, Canvas Confetti.
-- **Banco de Dados:** SQLite (Desenvolvimento Local) / PostgreSQL via Supabase (Produção).
-- **Testes:** Pytest, AnyIO, Starlette TestClient (13 testes automatizados).
+- **Isolamento Estrito de Segredos (`server-only`):** Os módulos `src/lib/supabase-server.ts` e `src/lib/notifications.ts` utilizam a diretiva `import "server-only"`. As chaves `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, `CRON_SECRET` e `AUTH_SECRET` jamais recebem o prefixo `NEXT_PUBLIC_`, garantindo que nunca sejam incluídas no bundle JavaScript do navegador.
+- **Row Level Security (RLS) no Supabase:** Todas as tabelas possuem RLS habilitado na migração `supabase/migrations/0001_initial_schema_and_rls.sql`. A role pública `anon` tem acesso revogado (`REVOKE ALL`) em solicitações, agenda, bloqueios, histórico, usuários e configurações.
+- **Autenticação & Proteção CSRF (`RNF-05` a `RNF-07`):** Senhas derivadas com `scrypt` + salt aleatório e comparadas com `crypto.timingSafeEqual`. Sessão via cookie `HttpOnly`, `Secure`, `SameSite=Lax` assinado com `HMAC-SHA256` (expiração de 2h), bloqueio após 5 tentativas inválidas em 15 minutos e verificação de cabeçalho `Origin`/`Host` contra ataques CSRF.
+- **Cabeçalhos HTTP de Segurança:** Configurados nativamente em `next.config.mjs` (`Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` e `Cache-Control: no-store` nas rotas restritas).
 
 ---
 
-## 🏁 Como Executar o Projeto Localmente
+## ⚡ Otimização para o Plano Gratuito (Vercel Hobby & Supabase Free)
 
-### Pré-requisitos
-- Python 3.10 ou superior instalado.
-- Node.js LTS (caso queira alterar/recompilar o frontend React).
+- **Zero Dependências Pesadas ou Conexões Ociosas:** Integração enxuta via HTTP/REST nativo sem conexões WebSocket ociosas de Realtime.
+- **Vercel Cron Job Diário (`vercel.json` ➔ `/api/cron/manutencao`):** Compatível com o limite gratuito do plano Hobby (1 execução diária às `06:00 UTC`), executa três tarefas em uma única chamada autenticada por `CRON_SECRET`:
+  1. Expira pré-reservas vencidas (`RN-07` / `RF-25`);
+  2. Anonimiza solicitações finalizadas há mais de 24 meses (`RN-17` / `RF-30`);
+  3. Faz *keep-alive* no Supabase para impedir a pausa automática de projetos gratuitos por inatividade de 7 dias.
+- **Notificações de E-mail via Resend HTTP API (`RF-12` / `RNF-10`):** Envio assíncrono fora da transação do banco (até 3.000 e-mails/mês grátis), garantindo que eventual falha de rede externa nunca impeça o registro de uma solicitação.
 
-### Opção 1: Inicialização Rápida (1 Clique no Windows)
-Basta dar um duplo clique no arquivo:
-```cmd
-iniciar.bat
-```
-Ou no PowerShell:
-```powershell
-.\iniciar.ps1
-```
+---
 
-### Opção 2: Manual via Terminal
+## 🏁 Como Executar Localmente
 
-1. **Clonar o repositório:**
+### 1. Instalar dependências
 ```bash
-git clone https://github.com/KauaLourencoGit/Palestras-Daniel-Aihara.git
-cd Palestras-Daniel-Aihara
+npm install
 ```
 
-2. **Criar e ativar o ambiente virtual Python:**
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-3. **Instalar as dependências:**
+### 2. Configurar variáveis de ambiente
+Copie o template seguro `.env.example` para `.env.local` e preencha os valores do seu ambiente local:
 ```bash
-pip install -r requirements.txt
+cp .env.example .env.local
 ```
 
-4. **Configurar variáveis de ambiente:**
-Copie o arquivo de exemplo:
+### 3. Iniciar o servidor de desenvolvimento
 ```bash
-cp .env.example .env
+npm run dev
 ```
-
-5. **Iniciar a aplicação:**
-```powershell
-$env:PYTHONPATH="src"
-python src/main.py
-```
-
-A aplicação estará acessível em: **[http://127.0.0.1:8000](http://127.0.0.1:8000)**
+Acesse: **[http://localhost:3000](http://localhost:3000)**
 
 ---
 
-## 🔑 Credenciais de Acesso ao Painel
+## 🧪 Testes Automatizados
 
-Ao iniciar a aplicação pela primeira vez, a conta do Daniel é automaticamente criada e provisionada pelo serviço de seed inicial:
+Para rodar a suíte de testes automatizados (`CT-01` a `CT-28`, incluindo o teste obrigatório de concorrência `CT-08` e a rotina de retenção LGPD de 24 meses):
 
-- **URL do Painel:** `http://127.0.0.1:8000/admin`
-- **E-mail:** `daniel.aihara@exemplo.com`
-- **Senha:** `admin123456`
-
----
-
-## 🧪 Executando os Testes Automatizados
-
-A suíte de testes cobre a máquina de estados, regras de negócio de validação de formulário, detecção de duplicidade em 24h, proteção por honeypot, controle de concorrência com lock otimista e autenticação segura:
-
-```powershell
-$env:PYTHONPATH="src"
-pytest -v
+```bash
+npm test
 ```
 
 ---
 
-## 📚 Documentação Interativa da API (Swagger / OpenAPI)
+## ☁️ Passo a Passo para Deploy em Produção (Supabase + Vercel)
 
-Com o servidor rodando, acesse a documentação interativa com execução de endpoints em tempo real:
-- **Swagger UI:** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-- **ReDoc:** [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
+### Etapa 1 — Preparar o Banco no Supabase (Free Tier)
+1. Crie um novo projeto no [Supabase](https://supabase.com).
+2. No menu lateral, abra o **SQL Editor** e execute na ordem:
+   - `supabase/migrations/0001_initial_schema_and_rls.sql` (cria as tabelas, índices, triggers de auditoria imutável, RPC transacional `alocar_vaga_agenda_atomica` e políticas RLS).
+   - `supabase/seed.sql` (popula a configuração inicial e as 4 ementas oficiais do catálogo).
+3. Em **Project Settings ➔ API**, copie a `Project URL`, a chave pública `anon` e a chave privada `service_role`.
 
----
-
-## 🎬 Roteiro Sugerido para Apresentação da Sprint 1 (Review 1)
-
-1. **Jornada do Visitante e Contratante (Módulo Público):**
-   - Acesse `http://127.0.0.1:8000` e explore a página inicial com fotos de alta qualidade e estatísticas.
-   - Navegue até `/temas` e abra os detalhes de uma palestra (ex: *Finanças Pessoais e Liberdade Financeira*).
-   - Clique em **"Solicitar esta Palestra"**: o formulário abre com o tema já pré-selecionado.
-   - Preencha com os dados do evento e envie para receber o protocolo legível (ex: `PAL-XXXX`).
-   - Leia um dos artigos educativos na seção `/conteudos`.
-
-2. **Jornada do Daniel (Painel Administrativo):**
-   - Acesse `http://127.0.0.1:8000/admin` e faça login com `daniel.aihara@exemplo.com` / `admin123456`.
-   - Veja o dashboard com os contadores do funil e a solicitação recém-enviada.
-   - Abra a solicitação, teste o botão de contato direto por WhatsApp e avance os status pela máquina de estados.
-   - Teste a recusa ou cancelamento para conferir a exigência obrigatória de justificativa (`RN-09`).
-   - Acompanhe a linha do tempo imutável de auditoria registrando cada mudança.
-
----
-
-## ☁️ Plano de Deploy Gratuito (Custo Zero)
-
-Para a entrega final em nuvem sem custos operacionais (`RS-02`):
-
-1. **Banco de Dados (Supabase / PostgreSQL Gratuito):**
-   - Criar projeto no [Supabase](https://supabase.com).
-   - Inserir a string de conexão em `.env`:
-     `DATABASE_URL="postgresql://postgres:sua_senha@db.xxxx.supabase.co:5432/postgres"`
-   - As migrações executam automaticamente.
-
-2. **Hospedagem da Aplicação Web (Railway ou Render):**
-   - Conectar o repositório GitHub ao [Railway](https://railway.app) ou [Render](https://render.com).
-   - Comando de inicialização: `uvicorn src.main:app --host 0.0.0.0 --port $PORT`
-   - O deploy é automático e inclui certificado SSL/HTTPS gratuito.
-
----
-
-## 📄 Licença e Entrega
-
-Projeto acadêmico sob licença do **Centro Universitário do Triângulo (UNITRI)** entregue ao cliente **Daniel Takeo Aihara**.
+### Etapa 2 — Deploy na Vercel (Hobby / Free Tier)
+1. Importe este repositório no painel da [Vercel](https://vercel.com) (Framework Preset: `Next.js`).
+2. Em **Settings ➔ Environment Variables**, configure as variáveis listadas em `.env.example`:
+   - `NEXT_PUBLIC_SITE_URL`
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` *(Sensível — apenas servidor)*
+   - `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`
+   - `AUTH_SECRET` *(32+ caracteres aleatórios)*
+   - `CRON_SECRET` *(Token enviado automaticamente pela Vercel para `/api/cron/manutencao`)*
+   - *(Opcionais)* `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`.
+3. Clique em **Deploy**. O arquivo `vercel.json` ativará automaticamente o Cron Job diário de manutenção e *keep-alive* do Supabase.

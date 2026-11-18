@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660">
+  <defs>
+    <linearGradient id="bgStage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#071f17"/>
+      <stop offset="62%" stop-color="#0e3b2c"/>
+      <stop offset="100%" stop-color="#061510"/>
+    </linearGradient>
+    <linearGradient id="screenGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fcfbf8"/>
+      <stop offset="100%" stop-color="#eae4d7"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#f5f2eb" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#f5f2eb" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="gridLines" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#d2cbb9" stroke-width="0.7" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Fundo do Auditório -->
+  <rect width="960" height="660" fill="url(#bgStage)"/>
+
+  <!-- Painéis acústicos arquitetônicos nas laterais -->
+  <g stroke="#1b5240" stroke-width="1.5" opacity="0.55">
+    <line x1="60" y1="0" x2="140" y2="450"/>
+    <line x1="110" y1="0" x2="175" y2="450"/>
+    <line x1="900" y1="0" x2="820" y2="450"/>
+    <line x1="850" y1="0" x2="785" y2="450"/>
+  </g>
+
+  <!-- Feixes de luz de palco -->
+  <polygon points="260,0 130,460 440,460" fill="url(#beam)"/>
+  <polygon points="700,0 520,460 830,460" fill="url(#beam)"/>
+
+  <!-- Grande Tela de Projeção no Palco (Quadro Kakeibo & Curva Patrimonial) -->
+  <rect x="210" y="64" width="540" height="290" rx="4" fill="url(#screenGlow)" stroke="#d2cbb9" stroke-width="3"/>
+  <rect x="210" y="64" width="540" height="290" fill="url(#gridLines)"/>
+
+  <!-- Cabeçalho da projeção -->
+  <rect x="234" y="84" width="130" height="20" fill="#0e3b2c"/>
+  <text x="244" y="98" fill="#fcfbf8" font-family="monospace" font-size="11" font-weight="bold">PAUTA · 50 · 30 · 20</text>
+  <text x="615" y="98" fill="#4e5450" font-family="monospace" font-size="11">DANIEL T. AIHARA</text>
+  <line x1="234" y1="114" x2="726" y2="114" stroke="#9c9482" stroke-width="1"/>
+
+  <!-- Gráfico de barras crescentes e curva de reserva na tela -->
+  <g transform="translate(244, 132)">
+    <rect x="0" y="120" width="48" height="72" fill="#d2cbb9"/>
+    <rect x="68" y="96" width="48" height="96" fill="#9c9482"/>
+    <rect x="136" y="68" width="48" height="124" fill="#0e3b2c" opacity="0.75"/>
+    <rect x="204" y="38" width="48" height="154" fill="#0e3b2c"/>
+    <rect x="272" y="10" width="48" height="182" fill="#b33620"/>
+
+    <!-- Curva ascendente -->
+    <path d="M 24 112 C 92 95, 160 65, 228 32 L 296 4" fill="none" stroke="#171a18" stroke-width="3"/>
+    <circle cx="24" cy="112" r="4.5" fill="#fcfbf8" stroke="#171a18" stroke-width="2.5"/>
+    <circle cx="160" cy="60" r="4.5" fill="#fcfbf8" stroke="#171a18" stroke-width="2.5"/>
+    <circle cx="296" cy="4" r="6" fill="#b33620" stroke="#fcfbf8" stroke-width="2"/>
+
+    <!-- Quadro lateral na projeção -->
+    <rect x="348" y="8" width="124" height="132" fill="#f5f2eb" stroke="#9c9482" stroke-width="1.2"/>
+    <text x="360" y="30" fill="#b33620" font-family="monospace" font-size="11" font-weight="bold">家計簿 KAKEIBO</text>
+    <line x1="360" y1="40" x2="458" y2="40" stroke="#d2cbb9" stroke-width="1"/>
+    <rect x="360" y="52" width="96" height="14" fill="#0e3b2c"/>
+    <rect x="360" y="74" width="68" height="14" fill="#9c9482"/>
+    <rect x="360" y="96" width="44" height="14" fill="#b33620"/>
+    <text x="360" y="128" fill="#4e5450" font-family="monospace" font-size="9.5">RESERVA LIQUIDEZ D+0</text>
+  </g>
+
+  <!-- Piso do palco com reflexo suave -->
+  <polygon points="90,445 870,445 960,520 0,520" fill="#103528" stroke="#285e4b" stroke-width="1"/>
+
+  <!-- Púlpito e silhueta do palestrante no palco -->
+  <g transform="translate(450, 326)">
+    <!-- Silhueta do palestrante -->
+    <circle cx="30" cy="18" r="14" fill="#f5f2eb"/>
+    <path d="M 8 58 C 8 38, 52 38, 52 58 L 56 122 L 4 122 Z" fill="#171a18" stroke="#f5f2eb" stroke-width="1.2"/>
+    <!-- Braço apontando para o gráfico -->
+    <path d="M 10 52 L -28 24" stroke="#f5f2eb" stroke-width="5" stroke-linecap="round"/>
+    <!-- Púlpito -->
+    <rect x="36" y="74" width="42" height="58" fill="#082018" stroke="#9c9482" stroke-width="1.2"/>
+  </g>
+
+  <!-- Fileiras da plateia em primeiro plano (silhuetas quentes) -->
+  <g fill="#05110c">
+    <path d="M 0 540 Q 65 505 130 540 T 260 540 T 390 540 T 520 540 T 650 540 T 780 540 T 910 540 L 960 540 L 960 660 L 0 660 Z" opacity="0.88"/>
+    <!-- Cabeças e ombros da 1ª e 2ª fileiras -->
+    <circle cx="110" cy="525" r="24"/>
+    <path d="M 65 590 C 65 548, 155 548, 155 590 L 165 660 L 55 660 Z"/>
+
+    <circle cx="255" cy="512" r="26"/>
+    <path d="M 205 585 C 205 538, 305 538, 305 585 L 315 660 L 195 660 Z"/>
+
+    <circle cx="410" cy="528" r="23"/>
+    <path d="M 365 595 C 365 552, 455 552, 455 595 L 465 660 L 355 660 Z"/>
+
+    <circle cx="575" cy="516" r="25"/>
+    <path d="M 525 588 C 525 542, 625 542, 625 588 L 635 660 L 515 660 Z"/>
+
+    <circle cx="735" cy="524" r="24"/>
+    <path d="M 690 592 C 690 548, 780 548, 780 592 L 790 660 L 680 660 Z"/>
+
+    <circle cx="875" cy="534" r="22"/>
+    <path d="M 830 598 C 830 556, 920 556, 920 598 L 930 660 L 820 660 Z"/>
+  </g>
+</svg>

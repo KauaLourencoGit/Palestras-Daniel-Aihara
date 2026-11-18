@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480">
+  <rect width="720" height="480" fill="#f5f2eb"/>
+  <rect x="20" y="20" width="680" height="440" fill="#fcfbf8" stroke="#d2cbb9" stroke-width="2"/>
+
+  <rect x="44" y="44" width="632" height="36" fill="#0e3b2c"/>
+  <text x="60" y="67" fill="#fcfbf8" font-family="monospace" font-size="13" font-weight="bold">PAUTA 04 · FLUXO DE CAIXA &amp; SEPARAÇÃO PATRIMONIAL PF / PJ</text>
+
+  <!-- Diagrama Arquitetônico de Separação Patrimonial (Princípio da Entidade) -->
+  <g transform="translate(44, 108)">
+    <!-- Caixa da Empresa (PJ) -->
+    <rect x="0" y="0" width="244" height="228" fill="#0e3b2c" stroke="#171a18" stroke-width="2"/>
+    <text x="20" y="34" fill="#fcfbf8" font-family="monospace" font-size="14" font-weight="bold">CAIXA DA EMPRESA (PJ)</text>
+    <line x1="20" y1="46" x2="224" y2="46" stroke="#285e4b"/>
+    <text x="20" y="76" fill="#c9dbd2" font-family="sans-serif" font-size="12.5">• Capital de giro operacional</text>
+    <text x="20" y="102" fill="#c9dbd2" font-family="sans-serif" font-size="12.5">• Fornecedores e folha</text>
+    <text x="20" y="128" fill="#c9dbd2" font-family="sans-serif" font-size="12.5">• Reserva de contingência PJ</text>
+    <text x="20" y="154" fill="#c9dbd2" font-family="sans-serif" font-size="12.5">• Ponto de equilíbrio diário</text>
+    <rect x="20" y="176" width="204" height="32" fill="#08261c"/>
+    <text x="122" y="196" text-anchor="middle" fill="#fcfbf8" font-family="monospace" font-size="11">CONTABILIDADE ISOLADA</text>
+
+    <!-- Ponte formal única: Pró-labore e Lucros -->
+    <rect x="256" y="72" width="120" height="84" fill="#f9ebe8" stroke="#b33620" stroke-width="2"/>
+    <text x="316" y="102" text-anchor="middle" fill="#b33620" font-family="monospace" font-size="11" font-weight="bold">FRONTEIRA</text>
+    <text x="316" y="120" text-anchor="middle" fill="#171a18" font-family="monospace" font-size="10" font-weight="bold">PRÓ-LABORE</text>
+    <text x="316" y="136" text-anchor="middle" fill="#4e5450" font-family="monospace" font-size="9.5">COM DATA FIXA</text>
+    <line x1="244" y1="114" x2="256" y2="114" stroke="#b33620" stroke-width="3"/>
+    <line x1="376" y1="114" x2="388" y2="114" stroke="#b33620" stroke-width="3"/>
+
+    <!-- Conta Pessoal dos Sócios (PF) -->
+    <rect x="388" y="0" width="244" height="228" fill="#eae4d7" stroke="#171a18" stroke-width="2"/>
+    <text x="408" y="34" fill="#171a18" font-family="monospace" font-size="14" font-weight="bold">CONTA DO SÓCIO (PF)</text>
+    <line x1="408" y1="46" x2="612" y2="46" stroke="#9c9482"/>
+    <text x="408" y="76" fill="#171a18" font-family="sans-serif" font-size="12.5">• Orçamento doméstico próprio</text>
+    <text x="408" y="102" fill="#171a18" font-family="sans-serif" font-size="12.5">• Despesas da família</text>
+    <text x="408" y="128" fill="#171a18" font-family="sans-serif" font-size="12.5">• Reserva pessoal do sócio</text>
+    <text x="408" y="154" fill="#171a18" font-family="sans-serif" font-size="12.5">• Zero boletos PF pagos na PJ</text>
+    <rect x="408" y="176" width="204" height="32" fill="#fcfbf8" stroke="#171a18"/>
+    <text x="510" y="196" text-anchor="middle" fill="#171a18" font-family="monospace" font-size="11" font-weight="bold">PATRIMÔNIO PROTEGIDO</text>
+  </g>
+
+  <text x="44" y="418" fill="#4e5450" font-family="monospace" font-size="12">INDICADO PARA: CDLs, associações comerciais, cooperativas e gestores · 90 min</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480">
+  <rect width="720" height="480" fill="#f5f2eb"/>
+  <rect x="20" y="20" width="680" height="440" fill="#fcfbf8" stroke="#d2cbb9" stroke-width="2"/>
+
+  <!-- Cabeçalho técnico -->
+  <rect x="44" y="44" width="632" height="36" fill="#0e3b2c"/>
+  <text x="60" y="67" fill="#fcfbf8" font-family="monospace" font-size="13" font-weight="bold">PAUTA 01 · ARQUITETURA DO ORÇAMENTO PESSOAL (50 · 30 · 20)</text>
+
+  <!-- 3 Blocos proporcionais de alocação -->
+  <g transform="translate(44, 104)">
+    <!-- 50% Essencial -->
+    <rect x="0" y="0" width="300" height="210" fill="#0e3b2c" stroke="#171a18" stroke-width="2"/>
+    <text x="22" y="44" fill="#fcfbf8" font-family="monospace" font-size="32" font-weight="bold">50%</text>
+    <text x="22" y="72" fill="#c9dbd2" font-family="monospace" font-size="13" font-weight="bold">NECESSIDADES ESSENCIAIS</text>
+    <line x1="22" y1="86" x2="276" y2="86" stroke="#285e4b" stroke-width="1"/>
+    <text x="22" y="114" fill="#fcfbf8" font-family="sans-serif" font-size="13">• Moradia, energia, água e alimentação</text>
+    <text x="22" y="140" fill="#fcfbf8" font-family="sans-serif" font-size="13">• Saúde, transporte e educação</text>
+    <text x="22" y="166" fill="#fcfbf8" font-family="sans-serif" font-size="13">• Compromissos fixos inadiáveis</text>
+
+    <!-- 30% Estilo de vida -->
+    <rect x="316" y="0" width="176" height="210" fill="#eae4d7" stroke="#171a18" stroke-width="2"/>
+    <text x="334" y="44" fill="#171a18" font-family="monospace" font-size="28" font-weight="bold">30%</text>
+    <text x="334" y="72" fill="#4e5450" font-family="monospace" font-size="12" font-weight="bold">ESCOLHAS &amp; LAZER</text>
+    <line x1="334" y1="86" x2="474" y2="86" stroke="#9c9482" stroke-width="1"/>
+    <text x="334" y="114" fill="#171a18" font-family="sans-serif" font-size="12">• Lazer familiar</text>
+    <text x="334" y="138" fill="#171a18" font-family="sans-serif" font-size="12">• Cultura e bem-estar</text>
+    <text x="334" y="162" fill="#171a18" font-family="sans-serif" font-size="12">• Consumo consciente</text>
+
+    <!-- 20% Futuro e Reserva -->
+    <rect x="508" y="0" width="124" height="210" fill="#f9ebe8" stroke="#b33620" stroke-width="2"/>
+    <text x="524" y="44" fill="#b33620" font-family="monospace" font-size="28" font-weight="bold">20%</text>
+    <text x="524" y="72" fill="#b33620" font-family="monospace" font-size="12" font-weight="bold">FUTURO</text>
+    <line x1="524" y1="86" x2="614" y2="86" stroke="#b33620" stroke-width="1"/>
+    <text x="524" y="114" fill="#171a18" font-family="sans-serif" font-size="12">• Quitar dívidas</text>
+    <text x="524" y="138" fill="#171a18" font-family="sans-serif" font-size="12">• Reserva D+0</text>
+    <text x="524" y="162" fill="#171a18" font-family="sans-serif" font-size="12">• Patrimônio</text>
+  </g>
+
+  <!-- Rodapé da figura: Auditoria de 30 dias -->
+  <g transform="translate(44, 336)">
+    <rect x="0" y="0" width="632" height="96" fill="#f5f2eb" stroke="#9c9482" stroke-width="1.5"/>
+    <text x="20" y="30" fill="#171a18" font-family="monospace" font-size="12" font-weight="bold">FLUXO DE AUDITORIA DOMÉSTICA (30 DIAS):</text>
+    <text x="20" y="56" fill="#4e5450" font-family="monospace" font-size="12">1. Mapear gastos invisíveis  →  2. Estancar rotativo  →  3. Separar reserva no dia do salário</text>
+    <rect x="518" y="24" width="94" height="48" fill="#fcfbf8" stroke="#0e3b2c" stroke-width="1.5"/>
+    <text x="565" y="46" text-anchor="middle" fill="#0e3b2c" font-family="monospace" font-size="11" font-weight="bold">DURAÇÃO</text>
+    <text x="565" y="64" text-anchor="middle" fill="#171a18" font-family="monospace" font-size="13" font-weight="bold">90 MIN</text>
+  </g>
+</svg>
