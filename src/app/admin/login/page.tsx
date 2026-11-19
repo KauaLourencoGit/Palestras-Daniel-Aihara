@@ -121,7 +121,7 @@ export default function AdminLoginPage() {
               <button
                 type="button"
                 onClick={() => {
-                  setEmail("daniel.aihara@exemplo.com");
+                  setEmail("dtakeo@gmail.com");
                   setSenha("admin123456");
                 }}
                 className="text-pine underline font-semibold hover:text-pine-dark"

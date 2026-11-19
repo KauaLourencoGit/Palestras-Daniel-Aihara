@@ -12,7 +12,7 @@ INSERT INTO public.configuracao_sistema (
   email_avisos,
   whatsapp_numero
 ) VALUES (
-  1, 1, 7, 7, 18, 'contato@danielaihara.com.br', '5534999990000'
+  1, 1, 7, 7, 18, 'dtakeo@gmail.com', '5534999990000'
 )
 ON CONFLICT (id) DO NOTHING;
 

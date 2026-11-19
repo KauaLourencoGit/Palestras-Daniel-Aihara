@@ -82,6 +82,22 @@ export default function EditorialFooter() {
               Isenção Comercial: todo o conteúdo apresentado possui finalidade estritamente
               educativa, sem venda de produtos bancários ou recomendação individual de ativos.
             </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1 font-mono text-xs">
+              <a
+                href="https://www.linkedin.com/in/daniel-takeo-aihara-76a591b7/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center min-h-[38px] px-3 border border-white/25 hover:border-white text-white rounded-[2px] transition-colors"
+              >
+                LinkedIn Oficial ↗
+              </a>
+              <a
+                href="mailto:dtakeo@gmail.com"
+                className="inline-flex items-center min-h-[38px] px-3 border border-white/25 hover:border-white text-[#dfe9e4] hover:text-white rounded-[2px] transition-colors"
+              >
+                dtakeo@gmail.com
+              </a>
+            </div>
           </div>
 
           <nav aria-label="Rodapé — navegação" className="lg:col-span-3 space-y-3">

@@ -200,28 +200,63 @@ export default function ContatoPage() {
         <aside className="lg:col-span-5 space-y-6">
           <div className="ledger-sheet p-6 space-y-4">
             <h2 className="font-mono text-xs font-semibold text-ink uppercase border-b border-paper-border pb-2">
-              Canais Diretos &amp; WhatsApp
+              Canais Diretos, LinkedIn &amp; WhatsApp
             </h2>
             <p className="text-sm text-ink-muted leading-relaxed">
-              Prefere conversar diretamente pelo WhatsApp para tirar uma dúvida rápida sobre
-              logística ou disponibilidade?
+              Prefere conversar diretamente ou acompanhar a atuação profissional de Daniel Takeo
+              Aihara pelo LinkedIn?
             </p>
-            <a
-              href="https://wa.me/5534999990000?text=Ol%C3%A1%20Daniel%2C%20gostaria%20de%20conversar%20sobre%20uma%20palestra%20de%20educa%C3%A7%C3%A3o%20financeira."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center min-h-[48px] px-5 py-3 text-sm font-semibold text-ink bg-paper-alt border border-ink hover:bg-pine hover:text-white transition-colors rounded-[2px]"
-            >
-              Iniciar Conversa via WhatsApp
-            </a>
-            <dl className="pt-3 border-t border-paper-border space-y-2 text-xs font-mono">
+            <div className="space-y-2.5">
+              <a
+                href="https://www.linkedin.com/in/daniel-takeo-aihara-76a591b7/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center min-h-[48px] px-5 py-3 text-sm font-semibold text-white bg-pine hover:bg-pine-dark transition-colors rounded-[2px]"
+              >
+                Conectar no LinkedIn Oficial →
+              </a>
+              <a
+                href="mailto:dtakeo@gmail.com?subject=Convite%20para%20Palestra%20—%20Daniel%20Takeo%20Aihara"
+                className="w-full inline-flex items-center justify-center min-h-[48px] px-5 py-3 text-sm font-semibold text-ink bg-paper-surface border border-ink hover:bg-paper-alt transition-colors rounded-[2px]"
+              >
+                Enviar E-mail Direto (dtakeo@gmail.com)
+              </a>
+              <a
+                href="https://wa.me/5534999990000?text=Ol%C3%A1%20Daniel%2C%20gostaria%20de%20conversar%20sobre%20uma%20palestra%20de%20educa%C3%A7%C3%A3o%20financeira."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center min-h-[48px] px-5 py-3 text-sm font-semibold text-ink bg-paper-alt border border-paper-border hover:border-ink transition-colors rounded-[2px]"
+              >
+                Iniciar Conversa via WhatsApp
+              </a>
+            </div>
+            <dl className="pt-3 border-t border-paper-border space-y-2.5 text-xs font-mono">
               <div>
-                <dt className="text-ink-muted">BASE OPERACIONAL</dt>
-                <dd className="text-ink font-semibold">Uberlândia — Minas Gerais</dd>
+                <dt className="text-ink-muted">E-MAIL OFICIAL</dt>
+                <dd className="text-ink font-semibold">
+                  <a href="mailto:dtakeo@gmail.com" className="hover:text-pine underline">
+                    dtakeo@gmail.com
+                  </a>
+                </dd>
               </div>
               <div>
-                <dt className="text-ink-muted">E-MAIL INSTITUCIONAL</dt>
-                <dd className="text-ink font-semibold">daniel.aihara@exemplo.com</dd>
+                <dt className="text-ink-muted">LINKEDIN PROFISSIONAL</dt>
+                <dd className="text-ink font-semibold truncate">
+                  <a
+                    href="https://www.linkedin.com/in/daniel-takeo-aihara-76a591b7/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-pine underline"
+                  >
+                    linkedin.com/in/daniel-takeo-aihara-76a591b7
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-ink-muted">ATENDIMENTO</dt>
+                <dd className="text-ink font-semibold">
+                  Presencial e Online em todo o Brasil
+                </dd>
               </div>
             </dl>
           </div>

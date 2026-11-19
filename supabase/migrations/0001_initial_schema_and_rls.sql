@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS public.configuracao_sistema (
   dias_pre_reserva SMALLINT NOT NULL DEFAULT 7 CHECK (dias_pre_reserva BETWEEN 1 AND 30),
   antecedencia_minima_dias SMALLINT NOT NULL DEFAULT 7 CHECK (antecedencia_minima_dias BETWEEN 1 AND 90),
   horizonte_meses SMALLINT NOT NULL DEFAULT 18 CHECK (horizonte_meses BETWEEN 1 AND 36),
-  email_avisos TEXT NOT NULL DEFAULT 'contato@danielaihara.com.br',
+  email_avisos TEXT NOT NULL DEFAULT 'dtakeo@gmail.com',
   whatsapp_numero TEXT NOT NULL DEFAULT '5534999990000',
   atualizado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

@@ -485,7 +485,7 @@ export default function HomePage() {
               alt="Daniel Takeo Aihara — Educador Financeiro e Palestrante"
               ratio="4/5"
               numero="PERFIL EXECUTIVO"
-              legenda="Daniel Takeo Aihara alia formação analítica na área financeira à didática prática para diferentes perfis de público."
+              legenda="Daniel Takeo Aihara alia formação em Ciências Contábeis e atuação na área financeira à didática prática para diferentes perfis de público."
               sizes="(min-width: 1024px) 40vw, 100vw"
             />
           </div>

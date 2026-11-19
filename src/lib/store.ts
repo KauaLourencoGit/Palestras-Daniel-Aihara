@@ -107,7 +107,7 @@ function criarSeedInicial(): DatabaseState {
   const agoraIso = getNow().toISOString();
 
   const adminEmail = (
-    process.env.ADMIN_EMAIL || "daniel.aihara@exemplo.com"
+    process.env.ADMIN_EMAIL || "dtakeo@gmail.com"
   ).toLowerCase();
   const adminName = process.env.ADMIN_NAME || "Daniel Takeo Aihara";
   const adminPass = process.env.ADMIN_PASSWORD || "admin123456";

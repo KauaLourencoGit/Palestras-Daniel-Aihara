@@ -25,17 +25,18 @@ export default function SobrePage() {
               Daniel Takeo Aihara
             </h1>
             <p className="text-base sm:text-lg text-ink-muted leading-relaxed">
-              Profissional da área financeira, educador e palestrante dedicado a traduzir
-              orçamento doméstico, indicadores econômicos, crédito e formação patrimonial em
-              decisões práticas para trabalhadores, estudantes universitários e gestores.
+              Bacharel em Ciências Contábeis, profissional da área financeira, educador e
+              palestrante dedicado a traduzir orçamento doméstico, indicadores econômicos,
+              governança contábil, crédito e formação patrimonial em decisões práticas para
+              trabalhadores, estudantes universitários e gestores.
             </p>
           </div>
 
           <dl className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-paper-border">
             <div>
-              <dt className="font-mono text-[11px] text-ink-muted uppercase">Foco Principal</dt>
+              <dt className="font-mono text-[11px] text-ink-muted uppercase">Formação &amp; Base</dt>
               <dd className="font-display text-lg font-bold text-ink mt-0.5">
-                Orçamento &amp; Patrimônio
+                Ciências Contábeis &amp; Finanças
               </dd>
             </div>
             <div>
@@ -45,25 +46,35 @@ export default function SobrePage() {
               </dd>
             </div>
             <div className="col-span-2 sm:col-span-1">
-              <dt className="font-mono text-[11px] text-ink-muted uppercase">Modalidades</dt>
-              <dd className="font-display text-lg font-bold text-ink mt-0.5">
-                Presencial &amp; Online
+              <dt className="font-mono text-[11px] text-ink-muted uppercase">Contato Direto</dt>
+              <dd className="font-mono text-sm font-bold text-ink mt-1">
+                <a href="mailto:dtakeo@gmail.com" className="hover:text-pine underline">
+                  dtakeo@gmail.com
+                </a>
               </dd>
             </div>
           </dl>
 
-          <div className="flex flex-col sm:flex-row gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-2">
             <Link
               href="/solicitar"
               className="inline-flex items-center justify-center min-h-[48px] px-6 py-2.5 text-sm font-semibold text-white bg-pine hover:bg-pine-dark rounded-[2px] transition-colors"
             >
               Convidar Daniel para um Evento
             </Link>
+            <a
+              href="https://www.linkedin.com/in/daniel-takeo-aihara-76a591b7/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 py-2.5 text-sm font-semibold text-ink bg-paper-bg border border-ink hover:bg-paper-alt rounded-[2px] transition-colors"
+            >
+              Perfil no LinkedIn ↗
+            </a>
             <Link
               href="/temas"
-              className="inline-flex items-center justify-center min-h-[48px] px-6 py-2.5 text-sm font-semibold text-ink bg-paper-bg border border-paper-border hover:border-ink rounded-[2px] transition-colors"
+              className="inline-flex items-center justify-center min-h-[48px] px-5 py-2.5 text-sm font-semibold text-ink bg-paper-bg border border-paper-border hover:border-ink rounded-[2px] transition-colors"
             >
-              Explorar Catálogo de Palestras
+              Catálogo de Palestras
             </Link>
           </div>
         </div>
@@ -120,10 +131,11 @@ export default function SobrePage() {
               concentração, na segurança do trabalho e no clima organizacional.
             </p>
             <p>
-              A atuação de <strong>Daniel Takeo Aihara</strong> combina a formação técnica na
-              área financeira com a clareza do planejamento orçamentário estruturado em quatro
-              pilares de decisão — onde a tomada de consciência sobre entradas, proteção
-              patrimonial e despesas precede qualquer ferramenta complexa.
+              A atuação de <strong>Daniel Takeo Aihara</strong> combina a formação em{" "}
+              <strong>Ciências Contábeis</strong> e a experiência técnica na área financeira com a
+              clareza do planejamento orçamentário estruturado em quatro pilares de decisão — onde
+              a tomada de consciência sobre entradas, proteção patrimonial e despesas precede
+              qualquer ferramenta complexa.
             </p>
 
             <h2>Três Compromissos Inegociáveis em Sala e Auditório</h2>

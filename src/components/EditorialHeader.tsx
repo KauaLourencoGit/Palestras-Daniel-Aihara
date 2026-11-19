@@ -54,7 +54,21 @@ export default function EditorialHeader() {
             <span>Palestras Corporativas, SIPAT, Universidades e Cooperativas</span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-white/75">Uberlândia, MG · Atendimento Nacional</span>
+            <a
+              href="https://www.linkedin.com/in/daniel-takeo-aihara-76a591b7/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/85 hover:text-white underline-offset-4 hover:underline"
+            >
+              LinkedIn
+            </a>
+            <span aria-hidden="true" className="text-white/30">|</span>
+            <a
+              href="mailto:dtakeo@gmail.com"
+              className="text-white/85 hover:text-white underline-offset-4 hover:underline"
+            >
+              dtakeo@gmail.com
+            </a>
             <span aria-hidden="true" className="text-white/30">|</span>
             <Link
               href="/admin"
