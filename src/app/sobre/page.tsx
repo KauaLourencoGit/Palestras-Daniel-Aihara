@@ -79,23 +79,25 @@ export default function SobrePage() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 relative min-h-[22rem] sm:min-h-[28rem] bg-paper-alt border-t lg:border-t-0 lg:border-l border-paper-border">
-          <Image
-            src={IMG.danielRetratoEditorial}
-            alt="Daniel Takeo Aihara — Retrato Profissional"
-            fill
-            priority
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="object-cover object-top"
-            unoptimized
-          />
-          <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/75 via-black/35 to-transparent text-white">
-            <p className="font-mono text-[11px] text-[#9ce2c6]">
-              DANIEL TAKEO AIHARA · EDUCADOR FINANCEIRO
-            </p>
-            <p className="text-xs text-white/90">
-              Linguagem acessível, rigor técnico e respeito à realidade de cada plateia.
-            </p>
+        <div className="lg:col-span-5 relative min-h-[24rem] sm:min-h-[30rem] p-3">
+          <div className="relative w-full h-full min-h-[22rem] sm:min-h-[28rem] rounded-[20px] overflow-hidden border border-white/80 shadow-lg bg-paper-alt">
+            <Image
+              src={IMG.danielRetratoEditorial}
+              alt="Daniel Takeo Aihara — Retrato Profissional"
+              fill
+              priority
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover object-[center_12%]"
+              unoptimized
+            />
+            <div className="absolute inset-x-3 bottom-3 p-4 rounded-2xl bg-black/55 backdrop-blur-md border border-white/20 text-white">
+              <p className="font-mono text-[11px] text-[#9ce2c6]">
+                DANIEL TAKEO AIHARA · CIÊNCIAS CONTÁBEIS &amp; FINANÇAS
+              </p>
+              <p className="text-xs text-white/90">
+                Linguagem acessível, rigor técnico e respeito à realidade de cada plateia.
+              </p>
+            </div>
           </div>
         </div>
       </header>

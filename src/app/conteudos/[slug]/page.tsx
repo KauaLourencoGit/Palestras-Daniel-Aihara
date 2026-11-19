@@ -61,15 +61,17 @@ export default async function ArtigoDetalhePage(context: {
           </div>
         </header>
 
-        <Figura
-          src={imagemDoArtigo(artigo.slug, 0)}
-          alt={`Ilustração principal do artigo ${artigo.titulo}`}
-          aspectRatio="aspect-[21/9]"
-          className="border-0 border-b border-paper-border"
-          badge="CADERNO DE EDUCAÇÃO FINANCEIRA"
-          caption="Estudo visual sobre planejamento orçamentário, fluxo mensal e reserva financeira."
-          priority
-        />
+        <div className="px-6 pt-6 sm:px-10 lg:px-12">
+          <Figura
+            src={imagemDoArtigo(artigo.slug, 0)}
+            alt={`Ilustração principal do artigo ${artigo.titulo}`}
+            ratio="3/2"
+            fit="contain"
+            badge="CADERNO DE EDUCAÇÃO FINANCEIRA"
+            caption="Estudo visual sobre planejamento orçamentário, fluxo mensal e reserva financeira."
+            priority
+          />
+        </div>
 
         <div className="p-6 sm:p-10 lg:p-12 space-y-10">
           <div

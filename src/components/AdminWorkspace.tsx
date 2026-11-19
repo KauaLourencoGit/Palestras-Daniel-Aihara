@@ -88,6 +88,31 @@ function formatarMoedaBr(centavos: number | null | undefined): string {
   }).format(centavos / 100);
 }
 
+const DIAS_SEMANA = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
+
+function gerarCelulasCalendarioMensal(anoMes: string): Array<{
+  dataIso: string | null;
+  diaNumero: number | null;
+}> {
+  const [anoStr, mesStr] = anoMes.split("-");
+  const ano = Number(anoStr);
+  const mes = Number(mesStr);
+  if (!ano || !mes) return [];
+
+  const primeiroDiaSemana = new Date(Date.UTC(ano, mes - 1, 1)).getUTCDay();
+  const totalDiasMes = new Date(Date.UTC(ano, mes, 0)).getUTCDate();
+
+  const celulas: Array<{ dataIso: string | null; diaNumero: number | null }> = [];
+  for (let i = 0; i < primeiroDiaSemana; i++) {
+    celulas.push({ dataIso: null, diaNumero: null });
+  }
+  for (let dia = 1; dia <= totalDiasMes; dia++) {
+    const dataIso = `${anoStr}-${mesStr}-${String(dia).padStart(2, "0")}`;
+    celulas.push({ dataIso, diaNumero: dia });
+  }
+  return celulas;
+}
+
 export default function AdminWorkspace({
   usuario,
 }: {
@@ -137,6 +162,7 @@ export default function AdminWorkspace({
   const [novoArtResumo, setNovoArtResumo] = useState("");
   const [novoArtConteudo, setNovoArtConteudo] = useState("");
   const [novoArtPublicado, setNovoArtPublicado] = useState(false);
+  const [previewArtigoAtivo, setPreviewArtigoAtivo] = useState(false);
 
   // Estado Aba 4: Configuração, Mensagens & LGPD
   const [config, setConfig] = useState<ConfiguracaoSistema | null>(null);
@@ -489,6 +515,61 @@ export default function AdminWorkspace({
     }
   }
 
+  async function handleMarcarMensagemLida(id: number) {
+    limparAvisos();
+    const res = await fetch("/api/admin/mensagens", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+    });
+    if (res.ok) {
+      setFeedbackSucesso("Mensagem marcada como lida.");
+      await carregarConfigEMensagens();
+    }
+  }
+
+  function handleExportarCsv() {
+    if (solicitacoes.length === 0) return;
+    const cabecalho = [
+      "Protocolo",
+      "Status",
+      "Organizacao",
+      "Contato",
+      "Email",
+      "Telefone",
+      "DataDesejada",
+      "DataEventoProposta",
+      "Cidade",
+      "UF",
+      "Formato",
+      "Tema",
+    ];
+    const linhas = solicitacoes.map((s) =>
+      [
+        s.protocolo,
+        s.status,
+        `"${s.organizacao.replace(/"/g, '""')}"`,
+        `"${s.nomeContato.replace(/"/g, '""')}"`,
+        s.email,
+        s.telefone || "",
+        s.dataDesejada,
+        s.proposta?.dataEvento || "",
+        `"${s.cidade.replace(/"/g, '""')}"`,
+        s.estado,
+        s.formato,
+        `"${s.temaTitulo.replace(/"/g, '""')}"`,
+      ].join(",")
+    );
+    const csvContent = "\uFEFF" + [cabecalho.join(","), ...linhas].join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `solicitacoes-daniel-aihara-${filtroStatus.toLowerCase()}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Cabeçalho da Mesa Operacional */}
@@ -668,7 +749,7 @@ export default function AdminWorkspace({
                 className="w-full min-h-[44px] px-3.5 py-2 bg-paper-bg border border-paper-border text-sm text-ink rounded-[2px]"
               />
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <label
                 htmlFor="ordem-sol"
                 className="font-mono text-xs text-ink-muted shrink-0"
@@ -685,6 +766,14 @@ export default function AdminWorkspace({
                 <option value="data_asc">Data do evento (mais próximas)</option>
                 <option value="data_desc">Data do evento (mais distantes)</option>
               </select>
+              <button
+                type="button"
+                onClick={handleExportarCsv}
+                disabled={solicitacoes.length === 0}
+                className="min-h-[44px] px-3.5 py-2 font-mono text-xs font-semibold text-pine liquid-pill hover:bg-pine hover:text-white disabled:opacity-40 transition-colors"
+              >
+                Exportar CSV ({solicitacoes.length})
+              </button>
             </div>
           </div>
 
@@ -754,6 +843,11 @@ export default function AdminWorkspace({
                       {sol.pendenteRealizacao && (
                         <p className="mt-2 px-2 py-1 bg-stamp-subtle border border-stamp text-stamp font-mono text-[10px] font-semibold">
                           EVENTO JÁ OCORREU — MARCAR COMO REALIZADA (RF-26)
+                        </p>
+                      )}
+                      {!sol.avisoEmailEnviado && (
+                        <p className="mt-1.5 px-2 py-1 bg-amber-50 border border-amber-600/40 text-amber-800 font-mono text-[10px] font-semibold rounded">
+                          AVISO POR E-MAIL PENDENTE / FALHOU (RNF-10)
                         </p>
                       )}
                     </button>
@@ -1210,6 +1304,103 @@ export default function AdminWorkspace({
               </div>
             </div>
 
+            {/* Grade Visual do Calendário Mensal (T12 / RF-22) */}
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <span className="font-bold text-ink uppercase">
+                  Calendário Visual de {mesAgenda}
+                </span>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-pine" /> Confirmada
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 border border-pine" /> Pré-reserva
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-stamp" /> Bloqueado
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-7 gap-1.5 sm:gap-2 text-center font-mono text-[11px] font-semibold text-ink-muted">
+                {DIAS_SEMANA.map((d) => (
+                  <div key={d} className="py-1.5">
+                    {d}
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
+                {gerarCelulasCalendarioMensal(mesAgenda).map((cel, idx) => {
+                  if (!cel.dataIso || !cel.diaNumero) {
+                    return (
+                      <div
+                        key={`vazio-${idx}`}
+                        className="min-h-[64px] sm:min-h-[82px] rounded-xl bg-white/25 border border-white/40"
+                      />
+                    );
+                  }
+                  const resDia = reservasMes.filter((r) => r.data === cel.dataIso);
+                  const bloqDia = bloqueiosMes.find((b) => b.data === cel.dataIso);
+
+                  let bgClass = "bg-white/65 border-white/80 hover:border-pine/50";
+                  if (bloqDia) {
+                    bgClass = "bg-stamp-subtle border-stamp/40";
+                  } else if (resDia.some((r) => r.tipo === "CONFIRMADA")) {
+                    bgClass = "bg-pine text-white border-pine";
+                  } else if (resDia.length > 0) {
+                    bgClass = "bg-emerald-500/15 border-pine/40";
+                  }
+
+                  return (
+                    <button
+                      key={cel.dataIso}
+                      type="button"
+                      onClick={() => {
+                        if (resDia.length > 0) {
+                          setFiltroStatus("TODAS");
+                          setSelecionadaId(resDia[0].solicitacaoId);
+                          setAbaAtiva("solicitacoes");
+                        } else if (!bloqDia && cel.dataIso) {
+                          setBloqData(cel.dataIso);
+                        }
+                      }}
+                      title={
+                        bloqDia
+                          ? `Bloqueado: ${bloqDia.motivo}`
+                          : resDia.length > 0
+                          ? resDia.map((r) => `${r.protocolo} (${r.tipo})`).join(", ")
+                          : `Dia livre (${formatarDataBr(cel.dataIso)}) — clique para preencher no bloqueio`
+                      }
+                      className={`min-h-[64px] sm:min-h-[82px] p-1.5 sm:p-2 rounded-xl border text-left flex flex-col justify-between transition-all ${bgClass}`}
+                    >
+                      <span className="font-mono text-xs font-bold tabular-nums">
+                        {String(cel.diaNumero).padStart(2, "0")}
+                      </span>
+                      <div className="space-y-0.5 w-full overflow-hidden">
+                        {bloqDia && (
+                          <span className="block font-mono text-[9px] sm:text-[10px] font-bold text-stamp truncate">
+                            BLOQUEADO
+                          </span>
+                        )}
+                        {resDia.map((r) => (
+                          <span
+                            key={`${r.data}-${r.slot}`}
+                            className={`block font-mono text-[9px] sm:text-[10px] font-bold truncate ${
+                              r.tipo === "CONFIRMADA" ? "text-white" : "text-pine"
+                            }`}
+                          >
+                            {r.protocolo}
+                          </span>
+                        ))}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* Lista de Ocupações do Mês */}
             <div className="space-y-4">
               <h3 className="font-mono text-xs font-bold text-ink uppercase">
@@ -1446,21 +1637,44 @@ export default function AdminWorkspace({
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="art-md"
-                    className="block font-mono text-xs font-semibold text-ink mb-1"
-                  >
-                    Corpo do Artigo (Markdown) *
-                  </label>
-                  <textarea
-                    id="art-md"
-                    rows={5}
-                    required
-                    placeholder="## Subtítulo&#10;Texto do artigo..."
-                    value={novoArtConteudo}
-                    onChange={(e) => setNovoArtConteudo(e.target.value)}
-                    className="w-full p-3 bg-paper-bg border border-paper-border font-mono text-xs text-ink rounded-[2px]"
-                  />
+                  <div className="flex items-center justify-between mb-1">
+                    <label
+                      htmlFor="art-md"
+                      className="block font-mono text-xs font-semibold text-ink"
+                    >
+                      Corpo do Artigo (Markdown) *
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewArtigoAtivo((v) => !v)}
+                      className="font-mono text-xs text-pine underline font-semibold"
+                    >
+                      {previewArtigoAtivo ? "Voltar ao Editor" : "Pré-visualizar Artigo"}
+                    </button>
+                  </div>
+                  {previewArtigoAtivo ? (
+                    <div className="p-4 rounded-xl bg-white/80 border border-paper-border space-y-2 min-h-[140px]">
+                      <p className="font-display text-lg font-bold text-ink">
+                        {novoArtTitulo || "Título do Artigo"}
+                      </p>
+                      <p className="text-xs text-ink-muted italic">
+                        {novoArtResumo || "Resumo editorial..."}
+                      </p>
+                      <div className="pt-2 border-t border-black/10 text-sm text-ink whitespace-pre-wrap">
+                        {novoArtConteudo || "Nenhum conteúdo digitado ainda."}
+                      </div>
+                    </div>
+                  ) : (
+                    <textarea
+                      id="art-md"
+                      rows={5}
+                      required
+                      placeholder="## Subtítulo&#10;Texto do artigo..."
+                      value={novoArtConteudo}
+                      onChange={(e) => setNovoArtConteudo(e.target.value)}
+                      className="w-full p-3 bg-paper-bg border border-paper-border font-mono text-xs text-ink rounded-[2px]"
+                    />
+                  )}
                 </div>
                 <div className="flex items-center justify-between">
                   <label className="flex items-center gap-2 text-xs font-mono text-ink cursor-pointer">
@@ -1642,12 +1856,32 @@ export default function AdminWorkspace({
               ) : (
                 <div className="divide-y divide-paper-border border border-paper-border bg-paper-bg rounded-[2px]">
                   {mensagens.map((m) => (
-                    <div key={m.id} className="p-3.5 space-y-1 text-xs">
-                      <div className="flex justify-between font-mono">
+                    <div
+                      key={m.id}
+                      className={`p-3.5 space-y-1.5 text-xs ${
+                        m.lida ? "opacity-70" : "bg-white/60"
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono">
                         <strong>
                           {m.nome} ({m.email})
                         </strong>
-                        <span>{formatarDataHoraBr(m.criadoEm)}</span>
+                        <div className="flex items-center gap-2">
+                          <span>{formatarDataHoraBr(m.criadoEm)}</span>
+                          {m.lida ? (
+                            <span className="px-2 py-0.5 rounded-full bg-black/10 text-[10px]">
+                              LIDA
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => handleMarcarMensagemLida(m.id)}
+                              className="px-2.5 py-0.5 rounded-full bg-pine text-white text-[10px] font-semibold hover:bg-pine-dark"
+                            >
+                              Marcar como lida
+                            </button>
+                          )}
+                        </div>
                       </div>
                       <p className="font-semibold text-pine">{m.assunto}</p>
                       <p className="text-ink-muted">{m.mensagem}</p>

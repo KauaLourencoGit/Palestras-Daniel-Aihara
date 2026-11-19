@@ -61,19 +61,19 @@ export default function ConteudosPage() {
           {artigos.map((artigo, idx) => (
             <article
               key={artigo.slug}
-              className="ledger-sheet overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+              className="ledger-sheet p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
             >
-              <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-paper-border bg-paper-alt/30">
+              <div className="lg:col-span-5">
                 <Figura
                   src={imagemDoArtigo(artigo.slug, idx)}
                   alt={`Ilustração editorial do artigo ${artigo.titulo}`}
-                  aspectRatio="aspect-[16/10]"
-                  className="border-0 h-full"
+                  ratio="3/2"
+                  fit="contain"
                   badge={`ARTIGO Nº ${String(idx + 1).padStart(2, "0")}`}
                 />
               </div>
 
-              <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="lg:col-span-7 flex flex-col justify-between gap-6">
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-ink-muted border-b border-paper-border pb-2.5">
                     <span className="font-semibold text-pine uppercase">

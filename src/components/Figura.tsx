@@ -16,15 +16,18 @@ export interface FiguraProps {
   priority?: boolean;
   className?: string;
   zoom?: boolean;
+  /** Define se a imagem é um diagrama SVG (object-contain sem cortes) ou foto real (object-cover) */
+  fit?: "auto" | "cover" | "contain";
 }
 
 /**
- * Ilustração / Fotografia editorial com moldura de caderno e legenda de figura (FIG. 01 — ...).
+ * Ilustração / Fotografia editorial em moldura Liquid Glass com enquadramento inteligente.
+ * Diagramas SVG usam object-contain automaticamente para nunca cortar textos ou bordas.
  */
 export function Figura({
   src,
   alt,
-  ratio = "4/3",
+  ratio = "3/2",
   aspectRatio,
   legenda,
   caption,
@@ -34,24 +37,44 @@ export function Figura({
   priority = false,
   className = "",
   zoom = false,
+  fit = "auto",
 }: FiguraProps) {
   const imageSrc = typeof src === "string" ? src : src.src;
   const imageAlt = alt ?? (typeof src === "string" ? "" : src.alt ?? "");
   const textoLegenda = legenda ?? caption;
   const textoNumero = numero ?? badge;
 
+  const isSvgDiagram =
+    fit === "contain" || (fit === "auto" && imageSrc.toLowerCase().endsWith(".svg"));
+
   return (
     <figure className={className}>
       <div
-        className={`photo-frame ${zoom ? "zoom-on-hover" : ""} ${aspectRatio ?? ""}`}
+        className={`photo-frame ${isSvgDiagram ? "diagram-contain" : ""} ${
+          zoom ? "zoom-on-hover" : ""
+        } ${aspectRatio ?? ""}`}
         style={aspectRatio ? undefined : { aspectRatio: ratio }}
       >
-        <Image src={imageSrc} alt={imageAlt} fill sizes={sizes} priority={priority} unoptimized />
+        <Image
+          src={imageSrc}
+          alt={imageAlt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className={
+            isSvgDiagram
+              ? "object-contain object-center p-2"
+              : "object-cover object-[center_18%]"
+          }
+          unoptimized
+        />
       </div>
       {(textoLegenda || textoNumero) && (
-        <figcaption className="photo-caption mt-2 flex flex-wrap gap-2 px-1">
+        <figcaption className="photo-caption mt-2.5 flex flex-wrap items-center gap-2 px-1">
           {textoNumero && (
-            <span className="font-semibold text-pine shrink-0">{textoNumero}</span>
+            <span className="font-semibold text-pine px-2 py-0.5 rounded-full bg-pine/10 border border-pine/20 shrink-0">
+              {textoNumero}
+            </span>
           )}
           {textoLegenda && <span>{textoLegenda}</span>}
         </figcaption>
