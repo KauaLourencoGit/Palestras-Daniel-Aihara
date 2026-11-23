@@ -90,7 +90,7 @@ export default function SobrePage() {
               className="object-cover object-[center_12%]"
               unoptimized
             />
-            <div className="absolute inset-x-3 bottom-3 p-4 rounded-2xl bg-black/55 backdrop-blur-md border border-white/20 text-white">
+            <div className="absolute inset-x-3 bottom-3 p-4 rounded-2xl bg-black/65 sm:bg-black/55 sm:backdrop-blur-sm border border-white/20 text-white">
               <p className="font-mono text-[11px] text-[#9ce2c6]">
                 DANIEL TAKEO AIHARA · CIÊNCIAS CONTÁBEIS &amp; FINANÇAS
               </p>

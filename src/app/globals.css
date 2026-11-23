@@ -42,7 +42,7 @@ html {
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
-  scroll-behavior: smooth;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -51,14 +51,18 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
   line-height: 1.6;
-  overflow-x: hidden;
-  /* Luzes difusas estilo iOS 26 Liquid Glass para refração translúcida dos cards */
+  overflow-x: clip;
+  /* Luzes difusas sutis sem background-attachment: fixed (evita repaints no scroll mobile/desktop) */
   background-image:
-    radial-gradient(at 10% 8%, rgba(16, 185, 129, 0.14) 0px, transparent 48%),
-    radial-gradient(at 88% 12%, rgba(56, 189, 248, 0.12) 0px, transparent 45%),
-    radial-gradient(at 50% 55%, rgba(255, 255, 255, 0.85) 0px, transparent 60%),
-    radial-gradient(at 82% 85%, rgba(11, 79, 58, 0.11) 0px, transparent 50%);
-  background-attachment: fixed;
+    radial-gradient(at 10% 8%, rgba(16, 185, 129, 0.12) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(56, 189, 248, 0.1) 0px, transparent 45%),
+    radial-gradient(at 82% 85%, rgba(11, 79, 58, 0.09) 0px, transparent 50%);
+}
+
+a,
+button,
+summary {
+  touch-action: manipulation;
 }
 
 img {
@@ -74,35 +78,52 @@ img {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Superfície Liquid Glass (iOS 26) ---------- */
+/* ---------- Superfície Liquid Glass (otimizada para GPU/scroll fluido) ---------- */
 .ledger-sheet,
 .liquid-glass {
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.82) 0%,
-    rgba(255, 255, 255, 0.56) 100%
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.78) 100%
   );
-  backdrop-filter: blur(24px) saturate(185%);
-  -webkit-backdrop-filter: blur(24px) saturate(185%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   outline: 1px solid rgba(11, 79, 58, 0.08);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sheet);
+}
+
+/* Barra de navegação sticky: sólida/translúcida no mobile, blur leve isolado no desktop */
+.liquid-header {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  outline: 1px solid rgba(11, 79, 58, 0.08);
+  box-shadow: var(--shadow-sheet);
+  transform: translateZ(0);
+}
+
+@media (min-width: 768px) {
+  .liquid-header {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.86) 0%,
+      rgba(255, 255, 255, 0.72) 100%
+    );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
 }
 
 /* Superfície Liquid Glass Escura (Seções esmeralda/noturnas) */
 .liquid-glass-dark {
   background: linear-gradient(
     135deg,
-    rgba(11, 79, 58, 0.78) 0%,
-    rgba(6, 44, 32, 0.88) 100%
+    rgba(11, 79, 58, 0.94) 0%,
+    rgba(6, 44, 32, 0.98) 100%
   );
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--radius-lg);
   box-shadow:
-    0 20px 44px -10px rgba(4, 24, 17, 0.35),
+    0 20px 44px -10px rgba(4, 24, 17, 0.32),
     inset 0 1px 1px 0 rgba(255, 255, 255, 0.28);
 }
 
@@ -110,12 +131,10 @@ img {
 .liquid-pill {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.88) 0%,
-    rgba(255, 255, 255, 0.62) 100%
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.78) 100%
   );
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.88);
   box-shadow:
     0 4px 14px rgba(6, 44, 32, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
@@ -126,11 +145,9 @@ img {
 .ruled-paper {
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.84) 0%,
-    rgba(245, 250, 248, 0.66) 100%
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(245, 250, 248, 0.82) 100%
   );
-  backdrop-filter: blur(20px) saturate(175%);
-  -webkit-backdrop-filter: blur(20px) saturate(175%);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sheet);
 }
@@ -148,11 +165,9 @@ img {
   color: var(--color-stamp);
   background: linear-gradient(
     135deg,
-    rgba(255, 240, 238, 0.85),
-    rgba(254, 226, 222, 0.65)
+    rgba(255, 240, 238, 0.92),
+    rgba(254, 226, 222, 0.82)
   );
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-radius: 9999px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
@@ -170,11 +185,9 @@ img {
   color: var(--color-stamp);
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.88),
-    rgba(254, 235, 232, 0.72)
+    rgba(255, 255, 255, 0.94),
+    rgba(254, 235, 232, 0.86)
   );
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
   font-family: var(--font-mono);
   font-weight: 700;
   line-height: 1.05;
@@ -184,6 +197,23 @@ img {
     0 10px 24px rgba(184, 50, 39, 0.14),
     inset 0 0 0 3px rgba(255, 255, 255, 0.85),
     inset 0 0 0 4px rgba(184, 50, 39, 0.35);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --shadow-sheet:
+      0 6px 16px -4px rgba(6, 44, 32, 0.07),
+      0 1px 3px 0 rgba(15, 23, 20, 0.04);
+    --shadow-elevated:
+      0 12px 24px -6px rgba(6, 44, 32, 0.12),
+      0 2px 6px -1px rgba(15, 23, 20, 0.06);
+  }
+}
+
+/* Pula layout/paint de seções fora da viewport para acelerar scroll e carregamento */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 550px;
 }
 
 /* ---------- Molduras de Fotografia & Diagramas Sem Corte ---------- */
@@ -241,12 +271,14 @@ img.diagram-contain {
 .ticker {
   overflow: hidden;
   white-space: nowrap;
+  contain: content;
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 .ticker-track {
   display: inline-flex;
   gap: 2.5rem;
   padding-right: 2.5rem;
+  will-change: transform;
   animation: ticker-scroll 48s linear infinite;
 }
 .ticker:hover .ticker-track {
@@ -297,9 +329,7 @@ input[type="month"],
 input[type="search"],
 select,
 textarea {
-  background: rgba(255, 255, 255, 0.78) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.88) !important;
   border: 1px solid rgba(11, 79, 58, 0.18) !important;
   border-radius: 12px !important;
   box-shadow: inset 0 1px 2px rgba(15, 23, 20, 0.04);

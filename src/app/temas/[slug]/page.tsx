@@ -54,7 +54,7 @@ export default async function TemaDetalhePage(context: { params: Promise<{ slug:
 
           <div className="space-y-4">
             <div className="flex flex-wrap gap-2 font-mono text-xs">
-              <span className="px-3 py-1 bg-white/15 backdrop-blur-md border border-white/25 text-[#9ce2c6] font-semibold rounded-full">
+              <span className="px-3 py-1 bg-white/15 border border-white/25 text-[#9ce2c6] font-semibold rounded-full">
                 {tema.codigo}
               </span>
               <span className="px-3 py-1 bg-white text-ink font-semibold tabular-nums rounded-full">

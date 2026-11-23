@@ -188,13 +188,13 @@ export default function HomePage() {
               <div className="rise-in rise-in-delay-3 flex flex-col sm:flex-row gap-3.5 pt-2">
                 <Link
                   href="/solicitar"
-                  className="inline-flex items-center justify-center min-h-[52px] px-8 text-base font-semibold text-white bg-gradient-to-b from-pine to-pine-dark hover:brightness-110 transition-all rounded-full border border-white/25 shadow-[0_12px_28px_-6px_rgba(11,79,58,0.5)]"
+                  className="inline-flex items-center justify-center min-h-[52px] px-8 text-base font-semibold text-white bg-gradient-to-b from-pine to-pine-dark hover:brightness-110 transition-[filter] rounded-full border border-white/25 shadow-[0_12px_28px_-6px_rgba(11,79,58,0.5)]"
                 >
                   Solicitar Data e Proposta
                 </Link>
                 <Link
                   href="/temas"
-                  className="inline-flex items-center justify-center min-h-[52px] px-8 text-base font-semibold text-ink liquid-pill hover:bg-white transition-all"
+                  className="inline-flex items-center justify-center min-h-[52px] px-8 text-base font-semibold text-ink liquid-pill hover:bg-white transition-colors"
                 >
                   Conhecer as {temas.length} Ementas
                 </Link>
@@ -245,7 +245,7 @@ export default function HomePage() {
                       className="object-cover object-[center_12%]"
                       unoptimized
                     />
-                    <div className="absolute inset-x-3 bottom-3 p-4 rounded-2xl bg-black/55 backdrop-blur-md border border-white/20 text-white">
+                    <div className="absolute inset-x-3 bottom-3 p-4 rounded-2xl bg-black/65 sm:bg-black/55 sm:backdrop-blur-sm border border-white/20 text-white">
                       <p className="font-mono text-[10px] uppercase tracking-widest text-[#9ce2c6]">
                         Palestra Presencial &amp; Dinâmica Executiva
                       </p>
@@ -344,7 +344,7 @@ export default function HomePage() {
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#041610] via-[#041610]/70 to-black/15" />
               <div className="relative h-full flex flex-col justify-end p-6 sm:p-8">
-                <div className="p-4 sm:p-5 rounded-2xl bg-black/40 backdrop-blur-md border border-white/15">
+                <div className="p-4 sm:p-5 rounded-2xl bg-black/55 sm:bg-black/45 sm:backdrop-blur-sm border border-white/15">
                   <span className="font-mono text-[11px] font-semibold text-[#9ce2c6] uppercase tracking-wider block mb-1">
                     {p.codigo}
                   </span>
@@ -421,7 +421,7 @@ export default function HomePage() {
                 const img = imagemDoTema(tema.slug, i);
                 return (
                   <li key={tema.id}>
-                    <article className="group ledger-sheet p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center hover:outline-pine/30 transition-all">
+                    <article className="group ledger-sheet p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center hover:outline-pine/30 transition-[outline-color]">
                       {/* Moldura 3:2 com diagram-contain: nunca corta o diagrama SVG da pauta nem no mobile nem no desktop */}
                       <div className="md:col-span-5 w-full">
                         <div
@@ -436,7 +436,7 @@ export default function HomePage() {
                             className="object-contain object-center p-2"
                             unoptimized
                           />
-                          <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 bg-pine/90 backdrop-blur-md text-white font-mono text-[11px] font-semibold rounded-full shadow-sm">
+                          <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 bg-pine/95 text-white font-mono text-[11px] font-semibold rounded-full shadow-sm">
                             {tema.codigo}
                           </span>
                         </div>
@@ -493,7 +493,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= METODOLOGIA & PILARES ================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 cv-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-5 order-2 lg:order-1">
             <div className="liquid-glass p-3 rounded-[26px]">
@@ -553,7 +553,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= RESULTADOS E AVALIAÇÕES DE CONTRATANTES (RF-07) ================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 cv-auto">
         <div className="liquid-glass-dark p-8 sm:p-12 lg:p-14 space-y-10 text-white">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="max-w-2xl space-y-2">
@@ -573,7 +573,7 @@ export default function HomePage() {
             {DEPOIMENTOS_IMPACTO.map((dep) => (
               <article
                 key={dep.organizacao}
-                className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 flex flex-col justify-between space-y-5 shadow-lg"
+                className="bg-white/[0.12] border border-white/20 rounded-2xl p-6 flex flex-col justify-between space-y-5 shadow-lg"
               >
                 <div className="space-y-3">
                   <span className="inline-block font-mono text-[11px] font-semibold px-3 py-1 bg-white/15 text-[#9ce2c6] rounded-full">
@@ -594,7 +594,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= RITO DE CONTRATAÇÃO AUDITÁVEL ================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 cv-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div className="max-w-2xl space-y-2">
             <p className="font-mono text-xs font-semibold text-pine uppercase tracking-wider">
@@ -636,7 +636,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= ARTIGOS E PUBLICAÇÕES ================= */}
-      <section className="py-12 sm:py-16">
+      <section className="py-12 sm:py-16 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div className="space-y-2">
@@ -662,7 +662,7 @@ export default function HomePage() {
                 return (
                   <article
                     key={artigo.slug}
-                    className="group ledger-sheet p-4 flex flex-col justify-between hover:outline-pine/30 transition-all"
+                    className="group ledger-sheet p-4 flex flex-col justify-between hover:outline-pine/30 transition-[outline-color]"
                   >
                     <div>
                       <div
@@ -717,7 +717,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= DÚVIDAS FREQUENTES (FAQ) ================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 cv-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4 space-y-3">
             <p className="font-mono text-xs font-semibold text-pine uppercase tracking-wider">

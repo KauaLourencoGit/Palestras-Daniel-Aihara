@@ -82,7 +82,7 @@ export default function EditorialHeader() {
         </div>
 
         {/* Barra principal Liquid Glass iOS 26 */}
-        <div className="liquid-glass px-4 sm:px-6 rounded-[24px]">
+        <div className="liquid-header px-4 sm:px-6 rounded-[24px]">
           <div className="flex items-center justify-between min-h-[4.25rem] sm:min-h-[4.6rem] gap-4">
             <Link
               href="/"
@@ -115,7 +115,7 @@ export default function EditorialHeader() {
                   key={item.href}
                   href={item.href}
                   aria-current={ativo(item.href) ? "page" : undefined}
-                  className={`relative px-4 py-1.5 text-sm font-medium rounded-full transition-all ${
+                  className={`relative px-4 py-1.5 text-sm font-medium rounded-full transition-colors ${
                     ativo(item.href)
                       ? "bg-pine text-white font-semibold shadow-sm"
                       : "text-ink-muted hover:text-ink hover:bg-white/60"
@@ -129,7 +129,7 @@ export default function EditorialHeader() {
             <div className="flex items-center gap-2.5">
               <Link
                 href="/solicitar"
-                className="hidden sm:inline-flex items-center justify-center min-h-[42px] px-5 py-2 text-sm font-semibold text-white bg-gradient-to-b from-pine to-pine-dark hover:brightness-110 transition-all rounded-full border border-white/25 shadow-[0_8px_20px_-4px_rgba(11,79,58,0.45)]"
+                className="hidden sm:inline-flex items-center justify-center min-h-[42px] px-5 py-2 text-sm font-semibold text-white bg-gradient-to-b from-pine to-pine-dark hover:brightness-110 transition-[filter] rounded-full border border-white/25 shadow-[0_8px_20px_-4px_rgba(11,79,58,0.45)]"
               >
                 Solicitar Proposta
               </Link>

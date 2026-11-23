@@ -5,7 +5,7 @@ import { IMG } from "@/lib/images";
 
 export default function EditorialFooter() {
   return (
-    <footer className="mt-20 bg-pine-dark text-paper-bg">
+    <footer className="mt-20 bg-pine-dark text-paper-bg cv-auto">
       {/* Faixa de chamada executiva com fotografia real do Daniel em palestra */}
       <div className="relative overflow-hidden border-b border-white/10">
         <div className="absolute inset-0">
