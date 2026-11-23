@@ -148,12 +148,12 @@ export default function EditorialHeader() {
         </div>
       </div>
 
-      {/* Menu mobile responsivo Liquid Glass (360px+) */}
+      {/* Menu mobile responsivo com fundo sólido para máxima legibilidade (360px+) */}
       {menuAberto && (
         <nav
           id="menu-mobile"
           aria-label="Navegação móvel"
-          className="lg:hidden fixed inset-x-3 top-[5.25rem] bottom-4 liquid-glass rounded-[28px] overflow-y-auto z-50 p-5 flex flex-col justify-between"
+          className="lg:hidden fixed inset-x-3 top-[5.25rem] bottom-4 bg-[#f7f9f8] border border-pine/15 shadow-2xl rounded-[28px] overflow-y-auto z-50 p-5 flex flex-col justify-between"
         >
           <ul className="divide-y divide-black/10">
             {LINKS_NAVEGACAO.map((item, i) => (
