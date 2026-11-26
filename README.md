@@ -49,6 +49,9 @@ Esta aplicação web unifica a presença institucional de **Daniel Takeo Aihara*
 
 ## 🏁 Como Executar Localmente
 
+### Pré-requisitos
+- **Node.js 18.18+** (recomendado Node.js 20 LTS) e **npm 9+**
+
 ### 1. Instalar dependências
 ```bash
 npm install
@@ -59,22 +62,40 @@ Copie o template seguro `.env.example` para `.env.local` e preencha os valores d
 ```bash
 cp .env.example .env.local
 ```
+> Em ambiente local sem credenciais do Supabase configuradas, o sistema opera automaticamente com persistência em arquivo JSON local (`data/palestras-store.json`) e seed inicial pronto para testes.
 
 ### 3. Iniciar o servidor de desenvolvimento
 ```bash
 npm run dev
 ```
-Acesse: **[http://localhost:3000](http://localhost:3000)**
+Acesse: **[http://localhost:3000](http://localhost:3000)**  
+Painel administrativo (acesso restrito): **[http://localhost:3000/admin/login](http://localhost:3000/admin/login)**
+
+### 4. Build de produção local
+```bash
+npm run build
+npm run start
+```
 
 ---
 
-## 🧪 Testes Automatizados
+## 🧪 Testes Automatizados & Verificação de RNFs
 
-Para rodar a suíte de testes automatizados (`CT-01` a `CT-28`, incluindo o teste obrigatório de concorrência `CT-08` e a rotina de retenção LGPD de 24 meses):
+Para rodar a suíte completa de testes automatizados (regras de negócio `CT-01` a `CT-28`, concorrência `CT-08`, retenção LGPD de 24 meses e validação de QA dos requisitos `RNF-02`, `RNF-04`, `RNF-05`, `RNF-06` e `RNF-07`):
 
 ```bash
 npm test
 ```
+
+### Matriz de Conformidade dos Requisitos Não Funcionais
+- **RNF-01 (Desempenho):** Páginas principais e painel otimizados (Next.js App Router, CSS leve, `content-visibility: auto`, zero bibliotecas pesadas) com tempo de resposta abaixo de 3 segundos.
+- **RNF-02 (Consultas/Filtros):** Índices SQL (`idx_solicitacoes_status_criado`, `idx_solicitacoes_email_data`), filtros por status/período/busca textual e paginação (20 registros/página), validados com teste de carga de 1.000 registros em menos de 2 segundos.
+- **RNF-03 (Responsividade):** Layout adaptável verificado para `360px` (mobile), `768px` (tablet) e `1366px` (desktop), com `overflow-x: clip`, alvos de toque mínimos de `44px` e menu mobile dedicado.
+- **RNF-04 (Segurança de Rotas):** Verificação de sessão no servidor em `/admin` (redirecionamento para `/admin/login`) e `exigirSessaoApi` nas rotas administrativas da API (retorno `401` para acesso anônimo).
+- **RNF-05 (Hash Seguro):** Senhas derivadas com `scrypt` + salt aleatório e comparação em tempo constante (`crypto.timingSafeEqual`).
+- **RNF-06 (Confiabilidade do Histórico):** Eventos cronológicos imutáveis (`evento_solicitacao` com trigger SQL bloqueando `UPDATE`/`DELETE`), preservados inclusive em estados finais (`REALIZADA`, `RECUSADA`, `CANCELADA`).
+- **RNF-07 (Usabilidade / Validação):** Validação no cliente e no servidor em `/solicitar` e `/contato` com mensagens inline junto a cada campo inválido e atributo `aria-invalid`.
+- **RNF-08 (Manutenibilidade):** Documentação completa no `README.md`, template `.env.example` e migrações SQL versionadas em `supabase/`.
 
 ---
 

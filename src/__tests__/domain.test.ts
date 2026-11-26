@@ -9,11 +9,15 @@ import {
   criarSolicitacao,
   executarAcaoSolicitacao,
   expirarPreReservasVencidas,
+  getStore,
   getTodayIso,
   listarArtigos,
+  listarSolicitacoes,
   listarTemas,
   obterArtigoPorSlug,
+  obterReservasVigentesNoDia,
   obterSolicitacaoPorId,
+  registrarMensagemContato,
   registrarProposta,
   resetStoreForTests,
   salvarArtigo,
@@ -216,6 +220,7 @@ describe("Suíte Completa de Regras de Negócio e Casos de Teste (CT-01 a CT-28)
   it("CT-08 (Obrigatório RNF-01): 10 confirmações simultâneas no mesmo dia livre — exatamente 1 vence e 9 recebem 409", async () => {
     const baseTime = new Date("2026-11-11T12:00:00Z");
     setClockForTests(() => baseTime);
+    resetStoreForTests();
 
     const dataDisputada = addDaysIso(getTodayIso(), 50);
 
@@ -471,5 +476,178 @@ describe("Suíte Completa de Regras de Negócio e Casos de Teste (CT-01 a CT-28)
     expect(sol2.nomeContato).toBe("[ANONIMIZADO LGPD 24M]");
     expect(sol2.telefone).toBeNull();
     expect(sol2.organizacao).toBe("CDL Uberaba — Câmara de Dirigentes Lojistas");
+  });
+
+  it("QA / RNF-02: Listagem, filtragem por status/data/busca e paginação com 1.000 registros respondem em menos de 2s", () => {
+    const store = getStore();
+    const baseDate = getTodayIso();
+    const agoraIso = new Date().toISOString();
+
+    for (let i = 0; i < 1000; i++) {
+      const id = store.seqSolicitacao++;
+      const status = i % 3 === 0 ? "NOVA" : i % 3 === 1 ? "EM_ANALISE" : "CONFIRMADA";
+      const dataDesejada = addDaysIso(baseDate, 10 + (i % 90));
+      store.solicitacoes.push({
+        id,
+        protocolo: `PAL-${String(i).padStart(4, "0")}`,
+        organizacao: `Organização Carga ${i}`,
+        nomeContato: `Responsável ${i}`,
+        email: `carga${i}@empresa.exemplo.com`,
+        telefone: null,
+        dataDesejada,
+        dataAlternativa: null,
+        cidade: i % 2 === 0 ? "Uberlândia" : "Uberaba",
+        estado: "MG",
+        formato: i % 2 === 0 ? "PRESENCIAL" : "ONLINE",
+        perfilPublico: "Colaboradores",
+        publicoEstimado: 100,
+        temaId: 1,
+        temaTitulo: store.temas[0].titulo,
+        mensagem: null,
+        status,
+        versao: 1,
+        proposta: null,
+        consentimento: true,
+        consentimentoEm: agoraIso,
+        avisoEmailEnviado: true,
+        criadoEm: agoraIso,
+        atualizadoEm: agoraIso,
+        historico: [],
+      });
+    }
+
+    const dataInicio = addDaysIso(baseDate, 20);
+    const dataFim = addDaysIso(baseDate, 50);
+
+    const tInicio = performance.now();
+    const resultado = listarSolicitacoes({
+      status: "NOVA",
+      busca: "Uberlândia",
+      dataInicio,
+      dataFim,
+      ordem: "data_asc",
+      pagina: 2,
+      porPagina: 20,
+    });
+    const duracaoMs = performance.now() - tInicio;
+
+    expect(duracaoMs).toBeLessThan(2000);
+    expect(resultado.totais.TODAS).toBeGreaterThanOrEqual(1004);
+    expect(resultado.paginacao.pagina).toBe(2);
+    expect(resultado.paginacao.porPagina).toBe(20);
+    expect(resultado.solicitacoes.length).toBeLessThanOrEqual(20);
+    for (const s of resultado.solicitacoes) {
+      expect(s.status).toBe("NOVA");
+      expect(s.dataDesejada >= dataInicio && s.dataDesejada <= dataFim).toBe(true);
+    }
+  });
+
+  it("QA / RNF-04 & RNF-05: Senha administrativa persistida exclusivamente com hash seguro e tokens adulterados rejeitados", () => {
+    const store = getStore();
+    const admin = store.usuarios[0];
+    expect(admin.senhaHash).toMatch(/^scrypt\$[a-f0-9]+\$[a-f0-9]+$/);
+    expect(admin.senhaHash).not.toContain("admin123456");
+
+    const tokenValido = criarTokenSessao(admin.email, admin.nome, Date.now());
+    const tokenAdulterado = `${tokenValido.slice(0, -4)}XXXX`;
+    expect(verificarTokenSessao(tokenAdulterado)).toBeNull();
+    expect(verificarTokenSessao(undefined)).toBeNull();
+  });
+
+  it("QA / RNF-06 & US07: Histórico imutável preserva todo o ciclo até REALIZADA e cancelamento libera a agenda", async () => {
+    const t0 = new Date("2026-11-11T10:00:00Z");
+    setClockForTests(() => t0);
+    resetStoreForTests();
+
+    const dataPalestra = addDaysIso(getTodayIso(), 20);
+    const { solicitacao: criada } = await criarSolicitacao(
+      {
+        organizacao: "Indústria Triângulo",
+        nomeContato: "Beatriz Costa",
+        email: "beatriz@industria.com.br",
+        dataDesejada: dataPalestra,
+        cidade: "Uberlândia",
+        estado: "MG",
+        formato: "PRESENCIAL",
+        perfilPublico: "Colaboradores SIPAT",
+        consentimento: true,
+      },
+      "10.30.0.1"
+    );
+
+    const emAnalise = await executarAcaoSolicitacao({
+      id: criada.id,
+      versao: criada.versao,
+      acao: "assumir",
+    });
+    const comProposta = await registrarProposta({
+      id: emAnalise.id,
+      versao: emAnalise.versao,
+      dataEvento: dataPalestra,
+      horario: "14:00",
+    });
+    const confirmada = await confirmarPalestra({
+      id: comProposta.id,
+      versao: comProposta.versao,
+    });
+
+    expect(obterReservasVigentesNoDia(dataPalestra)).toHaveLength(1);
+
+    // Avança o relógio para após o evento e conclui como REALIZADA
+    setClockForTests(() => new Date(t0.getTime() + 25 * 24 * 60 * 60 * 1000));
+    const realizada = await executarAcaoSolicitacao({
+      id: confirmada.id,
+      versao: confirmada.versao,
+      acao: "realizar",
+    });
+
+    expect(realizada.status).toBe("REALIZADA");
+    expect(realizada.historico).toHaveLength(5);
+    expect(realizada.historico.map((h) => h.statusNovo)).toEqual([
+      "REALIZADA",
+      "CONFIRMADA",
+      "PROPOSTA_ENVIADA",
+      "EM_ANALISE",
+      "NOVA",
+    ]);
+
+    // Cancelamento de uma palestra confirmada (id 4 do seed) deve liberar a vaga na agenda
+    const s4 = obterSolicitacaoPorId(4)!;
+    const dataS4 = s4.proposta!.dataEvento;
+    expect(obterReservasVigentesNoDia(dataS4)).toHaveLength(1);
+    await executarAcaoSolicitacao({
+      id: s4.id,
+      versao: s4.versao,
+      acao: "cancelar",
+      motivo: "Evento adiado pelo contratante.",
+    });
+    expect(obterReservasVigentesNoDia(dataS4)).toHaveLength(0);
+  });
+
+  it("QA / RNF-07: Validação de campos obrigatórios identifica o campo específico em contato e solicitação", () => {
+    expect(() =>
+      registrarMensagemContato(
+        {
+          nome: "A",
+          email: "valido@teste.com",
+          mensagem: "Mensagem suficientemente longa",
+        },
+        "10.40.0.1"
+      )
+    ).toThrowError(BusinessRuleError);
+
+    try {
+      registrarMensagemContato(
+        {
+          nome: "Lucas Ferreira",
+          email: "email-invalido",
+          mensagem: "Mensagem suficientemente longa",
+        },
+        "10.40.0.2"
+      );
+    } catch (err) {
+      expect(err).toBeInstanceOf(BusinessRuleError);
+      expect((err as BusinessRuleError).detalhes).toMatchObject({ campo: "email" });
+    }
   });
 });

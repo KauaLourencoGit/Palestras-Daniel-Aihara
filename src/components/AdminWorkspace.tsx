@@ -128,7 +128,16 @@ export default function AdminWorkspace({
   const [totais, setTotais] = useState<Record<string, number>>({});
   const [filtroStatus, setFiltroStatus] = useState("ABERTAS");
   const [busca, setBusca] = useState("");
+  const [dataInicio, setDataInicio] = useState("");
+  const [dataFim, setDataFim] = useState("");
   const [ordem, setOrdem] = useState("criado_desc");
+  const [pagina, setPagina] = useState(1);
+  const [paginacao, setPaginacao] = useState({
+    pagina: 1,
+    porPagina: 20,
+    totalFiltrado: 0,
+    totalPaginas: 1,
+  });
   const [selecionadaId, setSelecionadaId] = useState<number | null>(null);
   const [carregandoLista, setCarregandoLista] = useState(true);
 
@@ -176,7 +185,11 @@ export default function AdminWorkspace({
         status: filtroStatus,
         busca,
         ordem,
+        pagina: String(pagina),
+        porPagina: "20",
       });
+      if (dataInicio) qs.set("dataInicio", dataInicio);
+      if (dataFim) qs.set("dataFim", dataFim);
       const res = await fetch(`/api/solicitacoes?${qs.toString()}`);
       if (res.status === 401) {
         router.push("/admin/login");
@@ -186,6 +199,9 @@ export default function AdminWorkspace({
       const lista: SolicitacaoEnriquecida[] = data.solicitacoes || [];
       setSolicitacoes(lista);
       setTotais(data.totais || {});
+      if (data.paginacao) {
+        setPaginacao(data.paginacao);
+      }
       if (lista.length > 0 && !lista.some((s) => s.id === selecionadaId)) {
         setSelecionadaId(lista[0].id);
       } else if (lista.length === 0) {
@@ -196,7 +212,7 @@ export default function AdminWorkspace({
     } finally {
       setCarregandoLista(false);
     }
-  }, [filtroStatus, busca, ordem, router, selecionadaId]);
+  }, [filtroStatus, busca, dataInicio, dataFim, ordem, pagina, router, selecionadaId]);
 
   const carregarAgenda = useCallback(async () => {
     try {
@@ -712,7 +728,10 @@ export default function AdminWorkspace({
                 <button
                   key={f.id}
                   type="button"
-                  onClick={() => setFiltroStatus(f.id)}
+                  onClick={() => {
+                    setFiltroStatus(f.id);
+                    setPagina(1);
+                  }}
                   className={`p-3 text-left border rounded-[2px] transition-colors ${
                     ativo
                       ? "bg-pine text-white border-pine"
@@ -734,46 +753,127 @@ export default function AdminWorkspace({
             })}
           </div>
 
-          {/* Barra de Busca e Ordenação (RF-15, RF-21) */}
-          <div className="ledger-sheet p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-            <div className="flex-1">
-              <label htmlFor="busca-sol" className="sr-only">
-                Buscar por protocolo, organização, contato ou cidade
-              </label>
-              <input
-                id="busca-sol"
-                type="search"
-                placeholder="Buscar por protocolo (PAL-XXXX), organização, contato, cidade ou e-mail..."
-                value={busca}
-                onChange={(e) => setBusca(e.target.value)}
-                className="w-full min-h-[44px] px-3.5 py-2 bg-paper-bg border border-paper-border text-sm text-ink rounded-[2px]"
-              />
+          {/* Barra de Busca, Filtro por Período e Ordenação (RF-15, RF-21, RNF-02) */}
+          <div className="ledger-sheet p-4 space-y-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <div className="flex-1 min-w-0">
+                <label htmlFor="busca-sol" className="sr-only">
+                  Buscar por protocolo, organização, contato ou cidade
+                </label>
+                <input
+                  id="busca-sol"
+                  type="search"
+                  placeholder="Buscar por protocolo (PAL-XXXX), organização, contato, cidade ou e-mail..."
+                  value={busca}
+                  onChange={(e) => {
+                    setBusca(e.target.value);
+                    setPagina(1);
+                  }}
+                  className="w-full min-h-[44px] px-3.5 py-2 bg-paper-bg border border-paper-border text-sm text-ink rounded-[2px]"
+                />
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <label
+                  htmlFor="ordem-sol"
+                  className="font-mono text-xs text-ink-muted shrink-0"
+                >
+                  ORDENAR:
+                </label>
+                <select
+                  id="ordem-sol"
+                  value={ordem}
+                  onChange={(e) => {
+                    setOrdem(e.target.value);
+                    setPagina(1);
+                  }}
+                  className="min-h-[44px] px-3 py-2 bg-paper-bg border border-paper-border text-xs font-mono text-ink rounded-[2px]"
+                >
+                  <option value="criado_desc">Mais recentes no topo</option>
+                  <option value="data_asc">Data do evento (mais próximas)</option>
+                  <option value="data_desc">Data do evento (mais distantes)</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={handleExportarCsv}
+                  disabled={solicitacoes.length === 0}
+                  className="min-h-[44px] px-3.5 py-2 font-mono text-xs font-semibold text-pine liquid-pill hover:bg-pine hover:text-white disabled:opacity-40 transition-colors"
+                >
+                  Exportar CSV ({solicitacoes.length})
+                </button>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <label
-                htmlFor="ordem-sol"
-                className="font-mono text-xs text-ink-muted shrink-0"
-              >
-                ORDENAR POR:
-              </label>
-              <select
-                id="ordem-sol"
-                value={ordem}
-                onChange={(e) => setOrdem(e.target.value)}
-                className="min-h-[44px] px-3 py-2 bg-paper-bg border border-paper-border text-xs font-mono text-ink rounded-[2px]"
-              >
-                <option value="criado_desc">Mais recentes no topo</option>
-                <option value="data_asc">Data do evento (mais próximas)</option>
-                <option value="data_desc">Data do evento (mais distantes)</option>
-              </select>
-              <button
-                type="button"
-                onClick={handleExportarCsv}
-                disabled={solicitacoes.length === 0}
-                className="min-h-[44px] px-3.5 py-2 font-mono text-xs font-semibold text-pine liquid-pill hover:bg-pine hover:text-white disabled:opacity-40 transition-colors"
-              >
-                Exportar CSV ({solicitacoes.length})
-              </button>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-black/10">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <label htmlFor="filtro-data-inicio" className="font-mono text-xs text-ink-muted">
+                  PERÍODO:
+                </label>
+                <input
+                  id="filtro-data-inicio"
+                  type="date"
+                  aria-label="Filtrar data inicial do evento"
+                  value={dataInicio}
+                  onChange={(e) => {
+                    setDataInicio(e.target.value);
+                    setPagina(1);
+                  }}
+                  className="min-h-[40px] px-2.5 py-1.5 bg-paper-bg border border-paper-border font-mono text-xs text-ink rounded-[2px]"
+                />
+                <span className="font-mono text-xs text-ink-muted">até</span>
+                <input
+                  id="filtro-data-fim"
+                  type="date"
+                  aria-label="Filtrar data final do evento"
+                  value={dataFim}
+                  onChange={(e) => {
+                    setDataFim(e.target.value);
+                    setPagina(1);
+                  }}
+                  className="min-h-[40px] px-2.5 py-1.5 bg-paper-bg border border-paper-border font-mono text-xs text-ink rounded-[2px]"
+                />
+                {(dataInicio || dataFim) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDataInicio("");
+                      setDataFim("");
+                      setPagina(1);
+                    }}
+                    className="font-mono text-xs text-stamp underline px-2 py-1"
+                  >
+                    Limpar datas
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center justify-between sm:justify-end gap-2 font-mono text-xs text-ink-muted">
+                <span className="tabular-nums">
+                  {paginacao.totalFiltrado} registro(s) · Pág. {paginacao.pagina}/
+                  {paginacao.totalPaginas}
+                </span>
+                {paginacao.totalPaginas > 1 && (
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={paginacao.pagina <= 1}
+                      onClick={() => setPagina((p) => Math.max(1, p - 1))}
+                      className="min-h-[36px] px-2.5 border border-paper-border bg-paper-bg text-ink disabled:opacity-40 rounded-[2px]"
+                    >
+                      Anterior
+                    </button>
+                    <button
+                      type="button"
+                      disabled={paginacao.pagina >= paginacao.totalPaginas}
+                      onClick={() =>
+                        setPagina((p) => Math.min(paginacao.totalPaginas, p + 1))
+                      }
+                      className="min-h-[36px] px-2.5 border border-paper-border bg-paper-bg text-ink disabled:opacity-40 rounded-[2px]"
+                    >
+                      Próxima
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 
@@ -1099,7 +1199,7 @@ export default function AdminWorkspace({
                         />
                       </div>
 
-                      <div className="flex items-center justify-between pt-1">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                         <span className="font-mono text-[11px] text-ink-muted">
                           Verifica conflito no servidor e cria pré-reserva automática.
                         </span>
@@ -1473,18 +1573,18 @@ export default function AdminWorkspace({
                   {bloqueiosMes.map((b) => (
                     <div
                       key={b.id}
-                      className="p-4 flex items-center justify-between gap-4"
+                      className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
-                      <div>
+                      <div className="min-w-0">
                         <span className="font-mono text-xs font-bold text-stamp tabular-nums">
                           {formatarDataBr(b.data)} · DIA INTEIRO BLOQUEADO
                         </span>
-                        <p className="text-sm text-ink mt-0.5">{b.motivo}</p>
+                        <p className="text-sm text-ink mt-0.5 break-words">{b.motivo}</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleRemoverBloqueio(b.data)}
-                        className="min-h-[40px] px-3 py-1.5 font-mono text-xs font-semibold text-stamp border border-stamp hover:bg-stamp hover:text-white rounded-[2px]"
+                        className="min-h-[40px] px-3 py-1.5 font-mono text-xs font-semibold text-stamp border border-stamp hover:bg-stamp hover:text-white rounded-[2px] shrink-0"
                       >
                         Desbloquear Dia
                       </button>
@@ -1676,19 +1776,19 @@ export default function AdminWorkspace({
                     />
                   )}
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <label className="flex items-center gap-2 text-xs font-mono text-ink cursor-pointer">
                     <input
                       type="checkbox"
                       checked={novoArtPublicado}
                       onChange={(e) => setNovoArtPublicado(e.target.checked)}
-                      className="w-4 h-4 accent-pine"
+                      className="w-4 h-4 accent-pine shrink-0"
                     />
                     Publicar imediatamente no site (desmarcado = Rascunho)
                   </label>
                   <button
                     type="submit"
-                    className="min-h-[44px] px-5 py-2 bg-pine text-white font-mono text-xs font-semibold rounded-[2px]"
+                    className="min-h-[44px] px-5 py-2 bg-pine text-white font-mono text-xs font-semibold rounded-[2px] shrink-0"
                   >
                     Salvar Conteúdo
                   </button>
@@ -1827,7 +1927,7 @@ export default function AdminWorkspace({
                 associadas ao e-mail informado, preservando organização, datas, tema e
                 status para fins estatísticos.
               </p>
-              <form onSubmit={handleAnonimizar} className="flex gap-3">
+              <form onSubmit={handleAnonimizar} className="flex flex-col sm:flex-row gap-3">
                 <input
                   type="email"
                   required
@@ -1838,7 +1938,7 @@ export default function AdminWorkspace({
                 />
                 <button
                   type="submit"
-                  className="min-h-[44px] px-4 py-2 bg-stamp text-white font-mono text-xs font-semibold rounded-[2px]"
+                  className="min-h-[44px] px-4 py-2 bg-stamp text-white font-mono text-xs font-semibold rounded-[2px] shrink-0"
                 >
                   Anonimizar
                 </button>

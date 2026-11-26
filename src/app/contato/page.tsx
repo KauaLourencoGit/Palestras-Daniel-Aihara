@@ -10,13 +10,34 @@ export default function ContatoPage() {
   const [mensagem, setMensagem] = useState("");
   const [website, setWebsite] = useState("");
   const [enviando, setEnviando] = useState(false);
+  const [errosCampo, setErrosCampo] = useState<Record<string, string>>({});
   const [erro, setErro] = useState<string | null>(null);
   const [sucesso, setSucesso] = useState<string | null>(null);
+
+  function validarLocalmente(): boolean {
+    const novosErros: Record<string, string> = {};
+    if (nome.trim().length < 2) {
+      novosErros.nome = "Informe seu nome completo (mínimo 2 caracteres).";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      novosErros.email = "Informe um endereço de e-mail válido para resposta.";
+    }
+    if (mensagem.trim().length < 5) {
+      novosErros.mensagem = "Escreva uma mensagem com pelo menos 5 caracteres.";
+    }
+    setErrosCampo(novosErros);
+    return Object.keys(novosErros).length === 0;
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErro(null);
     setSucesso(null);
+
+    if (!validarLocalmente()) {
+      return;
+    }
+
     setEnviando(true);
 
     try {
@@ -27,9 +48,16 @@ export default function ContatoPage() {
       });
       const data = await res.json();
       if (!res.ok) {
+        if (data.detalhes?.campo) {
+          setErrosCampo((prev) => ({
+            ...prev,
+            [String(data.detalhes.campo)]: data.mensagem,
+          }));
+        }
         setErro(data.mensagem || "Não foi possível enviar a mensagem.");
       } else {
         setSucesso(data.mensagem);
+        setErrosCampo({});
         setNome("");
         setEmail("");
         setMensagem("");
@@ -120,9 +148,18 @@ export default function ContatoPage() {
               required
               autoComplete="name"
               value={nome}
-              onChange={(e) => setNome(e.target.value)}
+              onChange={(e) => {
+                setNome(e.target.value);
+                if (errosCampo.nome) setErrosCampo((prev) => ({ ...prev, nome: "" }));
+              }}
+              aria-invalid={Boolean(errosCampo.nome)}
               className="w-full min-h-[44px] px-3.5 py-2 bg-paper-bg border border-paper-border text-ink rounded-[2px]"
             />
+            {errosCampo.nome && (
+              <p className="text-xs text-stamp font-medium mt-1" role="alert">
+                {errosCampo.nome}
+              </p>
+            )}
           </div>
 
           <div>
@@ -138,9 +175,18 @@ export default function ContatoPage() {
               required
               autoComplete="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (errosCampo.email) setErrosCampo((prev) => ({ ...prev, email: "" }));
+              }}
+              aria-invalid={Boolean(errosCampo.email)}
               className="w-full min-h-[44px] px-3.5 py-2 bg-paper-bg border border-paper-border text-ink rounded-[2px]"
             />
+            {errosCampo.email && (
+              <p className="text-xs text-stamp font-medium mt-1" role="alert">
+                {errosCampo.email}
+              </p>
+            )}
           </div>
 
           <div>
@@ -183,9 +229,20 @@ export default function ContatoPage() {
               rows={5}
               required
               value={mensagem}
-              onChange={(e) => setMensagem(e.target.value)}
+              onChange={(e) => {
+                setMensagem(e.target.value);
+                if (errosCampo.mensagem) {
+                  setErrosCampo((prev) => ({ ...prev, mensagem: "" }));
+                }
+              }}
+              aria-invalid={Boolean(errosCampo.mensagem)}
               className="w-full p-3.5 bg-paper-bg border border-paper-border text-ink rounded-[2px]"
             />
+            {errosCampo.mensagem && (
+              <p className="text-xs text-stamp font-medium mt-1" role="alert">
+                {errosCampo.mensagem}
+              </p>
+            )}
           </div>
 
           <button

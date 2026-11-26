@@ -1142,9 +1142,19 @@ export function listarSolicitacoes(filtros?: {
   status?: string;
   busca?: string;
   ordem?: string;
+  dataInicio?: string;
+  dataFim?: string;
+  pagina?: number;
+  porPagina?: number;
 }): {
   solicitacoes: Solicitacao[];
   totais: Record<string, number>;
+  paginacao: {
+    pagina: number;
+    porPagina: number;
+    totalFiltrado: number;
+    totalPaginas: number;
+  };
 } {
   // Atualiza pré-reservas vencidas antes de listar
   expirarPreReservasVencidas();
@@ -1185,6 +1195,19 @@ export function listarSolicitacoes(filtros?: {
     lista = lista.filter((s) => s.status === statusFiltro);
   }
 
+  const dataInicio = filtros?.dataInicio?.trim() || "";
+  const dataFim = filtros?.dataFim?.trim() || "";
+  if (dataInicio) {
+    lista = lista.filter(
+      (s) => (s.proposta?.dataEvento || s.dataDesejada) >= dataInicio
+    );
+  }
+  if (dataFim) {
+    lista = lista.filter(
+      (s) => (s.proposta?.dataEvento || s.dataDesejada) <= dataFim
+    );
+  }
+
   if (filtros?.busca && filtros.busca.trim()) {
     const q = filtros.busca.trim().toLowerCase();
     lista = lista.filter(
@@ -1216,7 +1239,29 @@ export function listarSolicitacoes(filtros?: {
     lista.sort((a, b) => b.criadoEm.localeCompare(a.criadoEm));
   }
 
-  return { solicitacoes: lista, totais };
+  const totalFiltrado = lista.length;
+  const porPagina = Math.max(
+    1,
+    Math.min(100, Number(filtros?.porPagina) || totalFiltrado || 20)
+  );
+  const totalPaginas = Math.max(1, Math.ceil(totalFiltrado / porPagina));
+  const pagina = Math.max(1, Math.min(totalPaginas, Number(filtros?.pagina) || 1));
+
+  if (filtros?.pagina || filtros?.porPagina) {
+    const inicio = (pagina - 1) * porPagina;
+    lista = lista.slice(inicio, inicio + porPagina);
+  }
+
+  return {
+    solicitacoes: lista,
+    totais,
+    paginacao: {
+      pagina,
+      porPagina,
+      totalFiltrado,
+      totalPaginas,
+    },
+  };
 }
 
 export function obterSolicitacaoPorId(id: number): Solicitacao | null {
@@ -1628,11 +1673,28 @@ export function registrarMensagemContato(
   const email = (input.email || "").trim().toLowerCase();
   const mensagem = (input.mensagem || "").trim();
 
-  if (nome.length < 2 || !email.includes("@") || mensagem.length < 5) {
+  if (nome.length < 2) {
     throw new BusinessRuleError(
       "VALIDACAO",
-      "Preencha nome, e-mail válido e uma mensagem com pelo menos 5 caracteres.",
-      422
+      "Informe seu nome completo (mínimo 2 caracteres).",
+      422,
+      { campo: "nome" }
+    );
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new BusinessRuleError(
+      "VALIDACAO",
+      "Informe um endereço de e-mail válido para resposta.",
+      422,
+      { campo: "email" }
+    );
+  }
+  if (mensagem.length < 5) {
+    throw new BusinessRuleError(
+      "VALIDACAO",
+      "Escreva uma mensagem com pelo menos 5 caracteres.",
+      422,
+      { campo: "mensagem" }
     );
   }
 
