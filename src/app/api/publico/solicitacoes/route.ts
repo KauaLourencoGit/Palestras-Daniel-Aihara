@@ -4,6 +4,7 @@ import { responderErroApi } from "@/lib/auth-server";
 import { BusinessRuleError } from "@/lib/state-machine";
 import {
   enviarAvisoNovaSolicitacaoEmail,
+  enviarConfirmacaoSolicitanteEmail,
   validarCloudflareTurnstile,
 } from "@/lib/notifications";
 
@@ -48,13 +49,18 @@ export async function POST(req: NextRequest) {
       ip
     );
 
-    // RF-12 / RNF-10: Envia aviso por e-mail fora da transação de criação; falha não desfaz o pedido
+    // RF-12 / RF-13 / RNF-10: Envia aviso ao Daniel e confirmação ao solicitante fora da transação; falha não desfaz o pedido
     if (!resultado.duplicada) {
       const store = getStore();
-      const emailOk = await enviarAvisoNovaSolicitacaoEmail(
-        resultado.solicitacao,
-        store.configuracao.emailAvisos
-      );
+      const emailAvisos = store.configuracao.emailAvisos;
+
+      const [avisoRes] = await Promise.allSettled([
+        enviarAvisoNovaSolicitacaoEmail(resultado.solicitacao, emailAvisos),
+        enviarConfirmacaoSolicitanteEmail(resultado.solicitacao, emailAvisos),
+      ]);
+
+      const emailOk =
+        avisoRes.status === "fulfilled" && Boolean(avisoRes.value);
       if (!emailOk) {
         resultado.solicitacao.avisoEmailEnviado = false;
         persistStore();

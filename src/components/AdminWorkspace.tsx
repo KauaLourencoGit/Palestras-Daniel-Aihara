@@ -11,6 +11,7 @@ import {
   PalestraTema,
   ReservaData,
   Solicitacao,
+  StatusConfiguracaoEmail,
   StatusSolicitacao,
 } from "@/lib/types";
 
@@ -175,6 +176,13 @@ export default function AdminWorkspace({
 
   // Estado Aba 4: Configuração, Mensagens & LGPD
   const [config, setConfig] = useState<ConfiguracaoSistema | null>(null);
+  const [statusEmail, setStatusEmail] =
+    useState<StatusConfiguracaoEmail | null>(null);
+  const [enviandoEmailTeste, setEnviandoEmailTeste] = useState(false);
+  const [resultadoEmailTeste, setResultadoEmailTeste] = useState<{
+    ok: boolean;
+    mensagem: string;
+  } | null>(null);
   const [mensagens, setMensagens] = useState<MensagemContato[]>([]);
   const [emailAnonimizar, setEmailAnonimizar] = useState("");
 
@@ -242,7 +250,12 @@ export default function AdminWorkspace({
         fetch("/api/admin/configuracao"),
         fetch("/api/admin/mensagens"),
       ]);
-      if (rCfg.ok) setConfig(await rCfg.json());
+      if (rCfg.ok) {
+        const cfgData = await rCfg.json();
+        const { statusEmail: st, ...cfgLimpo } = cfgData;
+        setConfig(cfgLimpo);
+        if (st) setStatusEmail(st);
+      }
       if (rMsg.ok) setMensagens(await rMsg.json());
     } catch {}
   }, []);
@@ -508,8 +521,41 @@ export default function AdminWorkspace({
     if (!res.ok) {
       setFeedbackErro(data.mensagem || "Erro ao salvar configuração.");
     } else {
-      setConfig(data);
-      setFeedbackSucesso("Parâmetros de agenda e regras atualizados.");
+      const { statusEmail: st, ...cfgLimpo } = data;
+      setConfig(cfgLimpo);
+      if (st) setStatusEmail(st);
+      setFeedbackSucesso("Parâmetros de agenda e e-mail de avisos atualizados.");
+    }
+  }
+
+  async function handleEnviarEmailTeste() {
+    if (!config) return;
+    limparAvisos();
+    setResultadoEmailTeste(null);
+    setEnviandoEmailTeste(true);
+    try {
+      const res = await fetch("/api/admin/email-teste", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ emailDestino: config.emailAvisos }),
+      });
+      const data = await res.json();
+      if (data.statusEmail) setStatusEmail(data.statusEmail);
+      setResultadoEmailTeste({
+        ok: Boolean(res.ok && data.ok),
+        mensagem:
+          data.mensagem ||
+          (res.ok
+            ? "E-mail de teste enviado com sucesso."
+            : "Não foi possível enviar o e-mail de teste."),
+      });
+    } catch {
+      setResultadoEmailTeste({
+        ok: false,
+        mensagem: "Falha de comunicação ao disparar o e-mail de teste.",
+      });
+    } finally {
+      setEnviandoEmailTeste(false);
     }
   }
 
@@ -1906,6 +1952,30 @@ export default function AdminWorkspace({
                     className="w-full min-h-[44px] px-3 py-2 bg-paper-bg border border-paper-border font-mono text-sm text-ink rounded-[2px]"
                   />
                 </div>
+                <div>
+                  <label
+                    htmlFor="cfg-email-avisos"
+                    className="block font-mono text-xs font-semibold text-ink mb-1"
+                  >
+                    E-mail para Recebimento de Propostas e Avisos (emailAvisos)
+                  </label>
+                  <input
+                    id="cfg-email-avisos"
+                    type="email"
+                    required
+                    value={config.emailAvisos}
+                    onChange={(e) =>
+                      setConfig({
+                        ...config,
+                        emailAvisos: e.target.value,
+                      })
+                    }
+                    className="w-full min-h-[44px] px-3 py-2 bg-paper-bg border border-paper-border font-mono text-sm text-ink rounded-[2px]"
+                  />
+                  <p className="text-[11px] text-ink-muted mt-1">
+                    Recebe automaticamente novas solicitações de palestra (/solicitar) e mensagens de contato (/contato).
+                  </p>
+                </div>
                 <button
                   type="submit"
                   className="min-h-[44px] px-6 py-2.5 bg-pine text-white font-mono text-xs font-semibold rounded-[2px]"
@@ -1914,6 +1984,67 @@ export default function AdminWorkspace({
                 </button>
               </form>
             )}
+
+            {/* Status e Teste de Envio via Resend (RF-12 / RF-13) */}
+            <div className="pt-5 border-t border-paper-border space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-mono text-xs font-bold text-ink uppercase">
+                  Serviço de E-mail Transacional (Resend)
+                </h3>
+                {statusEmail && (
+                  <span
+                    className={`font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
+                      statusEmail.configurado
+                        ? "border-pine bg-pine-subtle text-pine"
+                        : "border-stamp bg-stamp-subtle text-stamp"
+                    }`}
+                  >
+                    {statusEmail.configurado
+                      ? "CHAVE RESEND ATIVA"
+                      : "PENDENTE RESEND_API_KEY"}
+                  </span>
+                )}
+              </div>
+
+              {statusEmail && (
+                <div className="p-3.5 bg-paper-bg border border-paper-border rounded-[2px] space-y-1.5 text-xs">
+                  <p className="font-mono text-[11px] text-ink">
+                    <strong>Remetente:</strong> {statusEmail.remetente}
+                  </p>
+                  <p className="text-ink-muted leading-relaxed">
+                    {statusEmail.usandoDominioVerificado
+                      ? "Domínio próprio configurado: avisos ao Daniel (RF-12) e confirmações automáticas ao solicitante (RF-13) liberados para qualquer destinatário."
+                      : "Modo gratuito sem domínio próprio (onboarding@resend.dev): os avisos de propostas chegam normalmente no e-mail dono da conta Resend. Para liberar a confirmação automática ao solicitante (RF-13) para e-mails externos, verifique um domínio próprio no painel da Resend."}
+                  </p>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  disabled={enviandoEmailTeste || !config?.emailAvisos}
+                  onClick={handleEnviarEmailTeste}
+                  className="min-h-[44px] px-4 py-2 border border-ink text-ink hover:bg-paper-alt disabled:opacity-50 font-mono text-xs font-semibold rounded-[2px]"
+                >
+                  {enviandoEmailTeste
+                    ? "Enviando e-mail de teste..."
+                    : "Enviar E-mail de Teste"}
+                </button>
+              </div>
+
+              {resultadoEmailTeste && (
+                <div
+                  role={resultadoEmailTeste.ok ? "status" : "alert"}
+                  className={`p-3 border rounded-[2px] text-xs ${
+                    resultadoEmailTeste.ok
+                      ? "border-pine bg-pine-subtle text-pine"
+                      : "border-stamp bg-stamp-subtle text-stamp"
+                  }`}
+                >
+                  {resultadoEmailTeste.mensagem}
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Anonimização LGPD (RF-30) & Caixa de Mensagens (RF-32) */}

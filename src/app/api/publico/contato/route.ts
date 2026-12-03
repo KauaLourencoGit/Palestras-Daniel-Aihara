@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { registrarMensagemContato } from "@/lib/store";
+import { getStore, registrarMensagemContato } from "@/lib/store";
 import { responderErroApi } from "@/lib/auth-server";
+import { enviarAvisoContatoEmail } from "@/lib/notifications";
 
 export async function POST(req: NextRequest) {
   try {
@@ -18,6 +19,10 @@ export async function POST(req: NextRequest) {
       },
       ip
     );
+
+    // Envia notificação por e-mail ao Daniel fora do registro (falha nunca impede salvar a mensagem)
+    const emailAvisos = getStore().configuracao.emailAvisos;
+    await enviarAvisoContatoEmail(msg, emailAvisos).catch(() => null);
 
     return NextResponse.json(
       {

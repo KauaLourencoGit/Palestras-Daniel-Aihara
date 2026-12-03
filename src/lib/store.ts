@@ -106,11 +106,20 @@ function criarSeedInicial(): DatabaseState {
   const hoje = getTodayIso();
   const agoraIso = getNow().toISOString();
 
+  const rawAdminEmail = (process.env.ADMIN_EMAIL || "").trim();
   const adminEmail = (
-    process.env.ADMIN_EMAIL || "dtakeo@gmail.com"
+    rawAdminEmail &&
+    !rawAdminEmail.toUpperCase().startsWith("PREENCHER_") &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawAdminEmail)
+      ? rawAdminEmail
+      : "dtakeo@gmail.com"
   ).toLowerCase();
   const adminName = process.env.ADMIN_NAME || "Daniel Takeo Aihara";
-  const adminPass = process.env.ADMIN_PASSWORD || "admin123456";
+  const rawAdminPass = (process.env.ADMIN_PASSWORD || "").trim();
+  const adminPass =
+    rawAdminPass && !rawAdminPass.toUpperCase().startsWith("PREENCHER_")
+      ? rawAdminPass
+      : "admin123456";
 
   const temas: PalestraTema[] = [
     {
@@ -1768,10 +1777,39 @@ export function atualizarConfiguracao(
     );
   }
 
+  let emailAvisos = store.configuracao.emailAvisos;
+  if (parcial.emailAvisos !== undefined) {
+    const limpo = String(parcial.emailAvisos).trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(limpo)) {
+      throw new BusinessRuleError(
+        "VALIDACAO",
+        "Informe um e-mail de avisos válido (ex.: dtakeo@gmail.com).",
+        422,
+        { campo: "emailAvisos" }
+      );
+    }
+    emailAvisos = limpo;
+  }
+
   store.configuracao = {
-    ...store.configuracao,
-    ...parcial,
     palestrasPorDia: novoLimite,
+    diasPreReserva:
+      parcial.diasPreReserva !== undefined
+        ? Number(parcial.diasPreReserva)
+        : store.configuracao.diasPreReserva,
+    antecedenciaMinimaDias:
+      parcial.antecedenciaMinimaDias !== undefined
+        ? Number(parcial.antecedenciaMinimaDias)
+        : store.configuracao.antecedenciaMinimaDias,
+    horizonteMeses:
+      parcial.horizonteMeses !== undefined
+        ? Number(parcial.horizonteMeses)
+        : store.configuracao.horizonteMeses,
+    emailAvisos,
+    whatsappNumero:
+      parcial.whatsappNumero !== undefined
+        ? String(parcial.whatsappNumero).trim()
+        : store.configuracao.whatsappNumero,
   };
   persistStore();
   return store.configuracao;

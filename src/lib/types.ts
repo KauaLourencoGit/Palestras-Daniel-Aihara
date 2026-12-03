@@ -132,6 +132,14 @@ export interface ConfiguracaoSistema {
   whatsappNumero: string;
 }
 
+export interface StatusConfiguracaoEmail {
+  provedor: "resend";
+  configurado: boolean;
+  remetente: string;
+  usandoDominioVerificado: boolean;
+  modoSimulacaoFalha: boolean;
+}
+
 export interface ArtigoConteudo {
   slug: string;
   titulo: string;
